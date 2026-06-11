@@ -95,3 +95,5 @@ The `dist/` folder is a static site — deploy to GitHub Pages, Vercel, Netlify,
 ---
 
 © Tien-Dat Nguyen
+
+[Deployed to GitHub Pages using GitHub Actions]
