@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewAI OS — AI-Powered Interview Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════
+   TOKENS
+══════════════════════════════ */
+:root {
+  --bg: #ffffff;
+  --bg-tint: #f8f8f6;
+  --bg-deep: #f2f1ee;
+  --border: rgba(0,0,0,.07);
+  --border-2: rgba(0,0,0,.11);
+  --ink: #0d0d0b;
+  --ink-2: #5c5a55;
+  --ink-3: #a09d97;
+  --grad: linear-gradient(135deg, #6c47ff 0%, #e84dff 55%, #ff6b35 100%);
+  --grad-text: linear-gradient(135deg, #6c47ff 0%, #c944f5 60%, #ff5f35 100%);
+  --grad-soft: linear-gradient(135deg, rgba(108,71,255,.08) 0%, rgba(232,77,255,.06) 100%);
+  --green: #00b86b;
+  --r: 14px;
+  --r-lg: 22px;
+  --max: 1180px;
+  --fh: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --fd: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--fh);font-size:15px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+/* ══════════════════════════════
+   DOCK NAV — animated collapse
+══════════════════════════════ */
+.dock{
+  position:fixed;top:18px;left:50%;
+  transform:translateX(-50%);
+  z-index:9000;
+
+  display:flex;align-items:center;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(28px) saturate(1.9);
+  -webkit-backdrop-filter:blur(28px) saturate(1.9);
+  border:1px solid rgba(0,0,0,.1);
+  border-radius:100px;
+  /* shadow */
+  box-shadow:0 2px 4px rgba(0,0,0,.04), 0 8px 32px rgba(0,0,0,.09);
+
+  /* key: animate all sizing */
+  padding:8px 8px 8px 22px;
+  transition:
+    padding .4s cubic-bezier(.4,0,.2,1),
+    box-shadow .3s ease,
+    background .3s ease;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.dock.collapsed{
+  padding:7px 7px 7px 18px;
+  box-shadow:0 2px 4px rgba(0,0,0,.05), 0 6px 20px rgba(0,0,0,.11);
+}
+
+/* logo */
+.dock-logo{
+  font-family:var(--fd);font-size:17px;font-weight:800;
+  letter-spacing:-.03em;color:var(--ink);text-decoration:none;
+  flex-shrink:0;
+  transition:font-size .4s cubic-bezier(.4,0,.2,1);
+}
+.dock.collapsed .dock-logo{font-size:16px;}
+
+/* separator */
+.dock-sep{
+  width:1px;height:16px;
+  background:var(--border-2);
+  margin:0 10px;flex-shrink:0;
+  /* fade out when collapsed */
+  transition:opacity .3s ease, max-width .4s cubic-bezier(.4,0,.2,1), margin .4s cubic-bezier(.4,0,.2,1);
+  opacity:1;max-width:1px;
+}
+.dock.collapsed .dock-sep{opacity:0;max-width:0;margin:0;}
+
+/* links wrapper — slides out horizontally */
+.dock-links-wrap{
+  display:flex;align-items:center;
+  overflow:hidden;
+  max-width:600px;
+  transition:max-width .45s cubic-bezier(.4,0,.2,1), opacity .35s ease;
+  opacity:1;
+}
+.dock.collapsed .dock-links-wrap{max-width:0;opacity:0;}
+
+.dock-links{display:flex;align-items:center;gap:2px;list-style:none;padding-right:8px;}
+.dock-links a{
+  display:block;padding:7px 13px;border-radius:100px;
+  font-size:13.5px;font-weight:500;color:var(--ink-2);
+  text-decoration:none;transition:background .15s,color .15s;
+}
+.dock-links a:hover{background:rgba(0,0,0,.05);color:var(--ink);}
+
+/* CTA — shrinks label */
+.dock-cta{
+  position:relative;
+  padding:10px 22px;border-radius:100px;
+  background:var(--ink);color:#fff;
+  font-family:var(--fh);font-size:13.5px;font-weight:700;
+  text-decoration:none;flex-shrink:0;
+  transition:
+    opacity .15s,transform .15s,
+    padding .4s cubic-bezier(.4,0,.2,1),
+    background .3s;
+  overflow:hidden;white-space:nowrap;
+}
+.dock-cta:hover{opacity:.82;transform:translateY(-1px);}
+/* full label */
+.dock-cta .lbl-full{
+  display:inline-block;
+  transition:opacity .3s ease, max-width .4s cubic-bezier(.4,0,.2,1);
+  max-width:200px;opacity:1;overflow:hidden;vertical-align:middle;
+}
+.dock-cta .lbl-short{
+  display:inline-block;
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  transition:opacity .3s ease;opacity:0;white-space:nowrap;
+}
+.dock.collapsed .dock-cta .lbl-full{max-width:0;opacity:0;}
+.dock.collapsed .dock-cta .lbl-short{opacity:1;}
+.dock.collapsed .dock-cta{padding:10px 20px;}
+
+/* gradient CTA accent on scroll */
+.dock.collapsed .dock-cta{
+  background:var(--ink);
+}
+
+/* ══════════════════════════════
+   UTILS
+══════════════════════════════ */
+.grad-text{
+  background:var(--grad-text);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.label{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11.5px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.label-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--grad-soft);
+  border:1px solid rgba(108,71,255,.18);
+  border-radius:100px;
+  padding:5px 13px 5px 9px;
+  font-size:12px;font-weight:600;color:#6c47ff;
+}
+.label-pill-dot{width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0;}
+.chip{
+  display:inline-block;padding:5px 14px;border-radius:100px;
+  border:1.5px solid var(--border-2);
+  font-size:12px;font-weight:600;color:var(--ink-2);
+  transition:border-color .2s,background .2s;
+}
+.chip:hover{border-color:rgba(108,71,255,.3);background:rgba(108,71,255,.04);}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .75s ease,transform .75s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.26s}.d4{transition-delay:.38s}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:160px 24px 100px;
+  position:relative;overflow:hidden;
+}
+/* gradient orbs */
+.hero-orb{
+  position:absolute;pointer-events:none;
+  border-radius:50%;filter:blur(90px);
+}
+.hero-orb-1{
+  width:600px;height:500px;top:-120px;left:50%;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse,rgba(108,71,255,.12) 0%,transparent 70%);
+}
+.hero-orb-2{
+  width:400px;height:350px;bottom:0;right:-100px;
+  background:radial-gradient(ellipse,rgba(232,77,255,.09) 0%,transparent 70%);
+}
+.hero-orb-3{
+  width:350px;height:300px;bottom:50px;left:-80px;
+  background:radial-gradient(ellipse,rgba(255,107,53,.07) 0%,transparent 70%);
+}
+/* subtle dot grid */
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(0,0,0,.05) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,black 0%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,black 0%,transparent 100%);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:white;border:1px solid var(--border-2);
+  border-radius:100px;padding:6px 16px 6px 10px;
+  font-size:12.5px;font-weight:600;color:var(--ink-2);
+  margin-bottom:36px;box-shadow:0 1px 8px rgba(0,0,0,.06);
+  opacity:0;animation:fadeUp .6s .05s ease forwards;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green);}
+.hero-h1{
+  font-family:var(--fd);
+  font-size:clamp(52px,8.5vw,112px);
+  font-weight:800;line-height:1.0;letter-spacing:-.04em;
+  color:var(--ink);max-width:960px;
+  opacity:0;animation:fadeUp .75s .18s ease forwards;
+  position:relative;
+}
+.hero-h1-line{display:inline-block;}
+.hero-h1 .grad-word{
+  background:var(--grad-text);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:18px;font-weight:400;line-height:1.72;
+  color:var(--ink-2);max-width:460px;margin:28px auto 0;
+  opacity:0;animation:fadeUp .75s .3s ease forwards;
+}
+.hero-actions{
+  display:flex;align-items:center;gap:12px;
+  margin-top:40px;
+  opacity:0;animation:fadeUp .75s .42s ease forwards;
+}
+/* big gradient button */
+.btn-grad{
+  padding:14px 30px;border-radius:100px;
+  background:var(--grad);color:#fff;
+  font-family:var(--fh);font-size:14.5px;font-weight:700;
+  text-decoration:none;border:none;cursor:pointer;
+  box-shadow:0 4px 20px rgba(108,71,255,.3);
+  transition:transform .2s,box-shadow .2s;display:inline-block;
+}
+.btn-grad:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(108,71,255,.4);}
+.btn-stroke{
+  padding:13px 30px;border-radius:100px;
+  background:transparent;color:var(--ink);
+  font-family:var(--fh);font-size:14.5px;font-weight:600;
+  text-decoration:none;border:1.5px solid var(--border-2);
+  transition:border-color .15s,background .15s;display:inline-block;
+}
+.btn-stroke:hover{border-color:rgba(0,0,0,.2);background:var(--bg-tint);}
+.hero-stats{
+  display:flex;align-items:center;gap:40px;margin-top:68px;
+  opacity:0;animation:fadeUp .75s .54s ease forwards;
+}
+.hs-val{
+  font-family:var(--fd);font-size:34px;font-weight:800;
+  letter-spacing:-.04em;line-height:1;
+  background:var(--grad-text);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hs-lbl{font-size:12px;font-weight:500;color:var(--ink-3);margin-top:5px;}
+.hs-div{width:1px;height:30px;background:var(--border-2);}
+
+/* ══════════════════════════════
+   SCROLL-EXPAND DEMO
+══════════════════════════════ */
+.demo-section{padding:0 0 96px;}
+.demo-intro{
+  max-width:660px;margin:0 auto;text-align:center;
+  padding:0 24px 48px;
+}
+.demo-intro .label-pill{margin-bottom:18px;}
+.sec-title{
+  font-family:var(--fd);
+  font-size:clamp(34px,4.5vw,56px);
+  font-weight:800;line-height:1.05;letter-spacing:-.04em;
+  color:var(--ink);
+}
+.sec-sub{font-size:16px;line-height:1.78;color:var(--ink-2);margin-top:16px;}
+
+.expand-shell{
+  width:min(100% - 48px,1040px);
+  margin:0 auto;
+  padding:0 36px;
+  transition:padding .04s linear;
+}
+.expand-inner{
+  position:relative;
+  border-radius:20px;overflow:hidden;
+  background:#0c0c0c;
+  transition:border-radius .04s linear;
+  box-shadow:0 24px 72px rgba(15,23,42,.22),0 0 0 1px rgba(255,255,255,.04) inset;
+}
+.expand-inner::before{
+  content:"";
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(115deg,transparent 0%,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%,transparent 100%);
+  transform:translateX(-130%);
+  animation:demoShine 5.8s ease-in-out infinite;
+}
+.expand-inner::after{
+  content:"";
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  border-radius:inherit;
+  box-shadow:inset 0 0 42px rgba(13,148,136,.18),inset 0 0 1px rgba(255,255,255,.2);
+}
+/* window chrome */
+.pui-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 20px;background:#181818;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.pui-dots{display:flex;gap:7px;}
+.pui-dots span{width:11px;height:11px;border-radius:50%;}
+.pui-dots span:nth-child(1){background:#ff5f57;}
+.pui-dots span:nth-child(2){background:#febc2e;}
+.pui-dots span:nth-child(3){background:#28c840;}
+.pui-win-title{font-size:12.5px;font-weight:500;color:rgba(255,255,255,.3);}
+.pui-live{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#00b86b;
+}
+.pui-live-dot{width:5px;height:5px;border-radius:50%;background:#00b86b;animation:livePulse 1.8s infinite;}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.8);}}
+/* body */
+.pui-body{display:grid;grid-template-columns:1fr 270px;min-height:360px;}
+.pui-video{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 18% 16%,rgba(20,184,166,.24),transparent 30%),
+    radial-gradient(circle at 84% 12%,rgba(37,99,235,.22),transparent 28%),
+    linear-gradient(135deg,#07111f 0%,#101827 58%,#0f172a 100%);
+  padding:26px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.pui-video::after{
+  content:"";
+  position:absolute;left:0;right:0;top:26%;
+  height:1px;background:linear-gradient(90deg,transparent,rgba(20,184,166,.85),transparent);
+  box-shadow:0 0 18px rgba(20,184,166,.55);
+  animation:scanLine 3.4s ease-in-out infinite;
+}
+.pui-practice-stage{
+  position:relative;z-index:1;height:100%;
+  display:grid;grid-template-rows:auto 1fr auto;gap:18px;
+}
+.pui-session-top{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.pui-session-chip{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.72);font-size:12px;font-weight:700;
+}
+.pui-session-chip i{width:7px;height:7px;border-radius:50%;background:#14b8a6;box-shadow:0 0 0 5px rgba(20,184,166,.12);}
+.pui-session-time{font-size:12px;font-weight:700;color:rgba(255,255,255,.38);}
+.pui-candidate-card{
+  align-self:center;justify-self:center;width:min(420px,100%);
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  border-radius:22px;padding:24px;backdrop-filter:blur(18px);
+  box-shadow:0 24px 80px rgba(0,0,0,.22);
+}
+.pui-avatar{
+  width:74px;height:74px;border-radius:22px;margin-bottom:18px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#e0f2fe,#ccfbf1);color:#0f172a;
+  font-family:var(--fd);font-size:22px;font-weight:900;
+}
+.pui-transcript-label{
+  font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.38);margin-bottom:8px;
+}
+.pui-transcript{
+  font-size:18px;line-height:1.55;font-weight:650;color:rgba(255,255,255,.9);
+  letter-spacing:-.01em;
+}
+.pui-wave{display:flex;align-items:end;gap:5px;height:42px;margin-top:20px;}
+.pui-wave span{
+  width:6px;border-radius:999px;background:linear-gradient(180deg,#22d3ee,#14b8a6);
+  opacity:.85;animation:waveLift 1.35s ease-in-out infinite;
+}
+.pui-wave span:nth-child(1){height:16px;animation-delay:.02s;}
+.pui-wave span:nth-child(2){height:28px;animation-delay:.12s;}
+.pui-wave span:nth-child(3){height:20px;animation-delay:.22s;}
+.pui-wave span:nth-child(4){height:36px;animation-delay:.32s;}
+.pui-wave span:nth-child(5){height:24px;animation-delay:.42s;}
+.pui-wave span:nth-child(6){height:31px;animation-delay:.52s;}
+.pui-wave span:nth-child(7){height:18px;animation-delay:.62s;}
+.pui-insights{display:flex;flex-wrap:wrap;gap:8px;}
+.pui-insights span{
+  padding:8px 10px;border-radius:999px;background:rgba(15,23,42,.55);
+  border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.64);
+  font-size:11px;font-weight:700;
+}
+/* right panel */
+.pui-panel{
+  background:#141414;border-left:1px solid rgba(255,255,255,.05);
+  padding:20px 18px;display:flex;flex-direction:column;gap:15px;
+}
+.pui-panel-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.2);}
+.pui-score-row{display:flex;align-items:baseline;gap:12px;}
+.pui-score-num{
+  font-family:var(--fd);font-size:50px;font-weight:800;
+  line-height:1;letter-spacing:-.04em;
+  background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.7) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.pui-score-meta{display:flex;flex-direction:column;gap:5px;}
+.pui-score-sub{font-size:11px;color:rgba(255,255,255,.3);font-weight:500;}
+.pui-score-badge{
+  display:inline-block;padding:3px 10px;border-radius:100px;
+  background:rgba(0,184,107,.12);border:1px solid rgba(0,184,107,.28);
+  font-size:11px;font-weight:700;color:#00b86b;
+}
+.pui-q{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;padding:14px;
+}
+.pui-q-n{font-size:10px;font-weight:700;color:rgba(255,255,255,.25);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;}
+.pui-q-t{font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.65);}
+.pui-metrics{display:flex;flex-direction:column;gap:9px;}
+.pui-m{display:flex;align-items:center;gap:8px;}
+.pui-m-n{font-size:11.5px;font-weight:500;color:rgba(255,255,255,.4);width:58px;flex-shrink:0;}
+.pui-m-track{flex:1;height:2px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;}
+.pui-m-fill{
+  height:100%;border-radius:2px;background:linear-gradient(90deg,#0d9488,#2563eb);
+  transform-origin:left center;
+  animation:metricFill 2.6s cubic-bezier(.2,.8,.2,1) both;
+}
+.pui-m-v{font-size:11px;font-weight:700;color:rgba(255,255,255,.5);width:28px;text-align:right;flex-shrink:0;}
+.pui-footer{margin-top:auto;display:flex;gap:8px;}
+.pui-btn{
+  flex:1;padding:9px;border-radius:9px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+  font-size:12px;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;
+  transition:background .15s;border:none;
+}
+.pui-btn:hover{background:rgba(255,255,255,.1);}
+.pui-btn-p{
+  flex:1.5;padding:9px;border-radius:9px;
+  background:linear-gradient(135deg,#6c47ff,#e84dff);
+  font-size:12px;font-weight:700;color:#fff;cursor:pointer;border:none;
+  box-shadow:0 2px 12px rgba(108,71,255,.35);transition:opacity .15s;
+}
+.pui-btn-p:hover{opacity:.88;}
+@keyframes demoShine{
+  0%,42%{transform:translateX(-130%);}
+  58%,100%{transform:translateX(130%);}
+}
+@keyframes scanLine{
+  0%,100%{top:24%;opacity:.18;}
+  48%{top:76%;opacity:.75;}
+}
+@keyframes metricFill{
+  from{transform:scaleX(.18);filter:saturate(.7);}
+  to{transform:scaleX(1);filter:saturate(1);}
+}
+@keyframes waveLift{
+  0%,100%{transform:scaleY(.72);opacity:.55;}
+  50%{transform:scaleY(1.08);opacity:1;}
+}
+
+/* ══════════════════════════════
+   MARQUEE
+══════════════════════════════ */
+#brands{
+  padding:60px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.brands-label{
+  text-align:center;font-size:12px;font-weight:800;
+  letter-spacing:.075em;text-transform:uppercase;color:rgba(10,10,10,.56);margin-bottom:32px;
+}
+.mq-wrap{
+  overflow:hidden;
+  mask:linear-gradient(to right,transparent,black 10%,black 90%,transparent);
+  -webkit-mask:linear-gradient(to right,transparent,black 10%,black 90%,transparent);
+}
+.mq-track{display:flex;align-items:center;gap:60px;width:max-content;animation:mq 28s linear infinite;}
+.mq-track:hover{animation-play-state:paused;}
+@keyframes mq{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.mq-item{
+  font-family:var(--fd);font-size:14.5px;font-weight:850;
+  letter-spacing:.04em;text-transform:uppercase;
+  color:rgba(10,10,10,.86);white-space:nowrap;transition:color .2s;
+}
+.mq-item:hover{color:var(--ink-3);}
+
+/* ══════════════════════════════
+   METRICS
+══════════════════════════════ */
+#metrics{border-top:1px solid var(--border);}
+.metrics-inner{max-width:var(--max);margin:0 auto;padding:110px 24px;}
+.metrics-head{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:end;margin-bottom:72px;
+}
+.metrics-title{
+  font-family:var(--fd);
+  font-size:clamp(36px,4.5vw,54px);
+  font-weight:800;line-height:1.04;letter-spacing:-.04em;
+}
+.metrics-desc{font-size:16px;line-height:1.78;color:var(--ink-2);}
+.metrics-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:20px;overflow:hidden;
+}
+.mc{background:var(--bg);padding:52px 40px;transition:background .2s;}
+.mc:hover{background:var(--bg-tint);}
+.mc-num{
+  font-family:var(--fd);font-size:clamp(44px,5vw,64px);
+  font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:10px;
+  background:var(--grad-text);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.mc-label{font-size:14px;color:var(--ink-2);line-height:1.6;}
+
+/* ══════════════════════════════
+   PROBLEM SPLIT
+══════════════════════════════ */
+#problem{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);}
+.prob-left{
+  padding:110px 80px 110px 60px;
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--bg-tint);
+}
+.prob-title{
+  font-family:var(--fd);
+  font-size:clamp(34px,3.8vw,50px);
+  font-weight:800;line-height:1.08;letter-spacing:-.04em;margin-bottom:22px;
+}
+.prob-title .grad-text{
+  background:var(--grad-text);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.prob-body{font-size:16px;line-height:1.8;color:var(--ink-2);margin-bottom:38px;}
+.prob-list{list-style:none;display:flex;flex-direction:column;gap:13px;}
+.prob-list li{
+  display:flex;align-items:flex-start;gap:12px;
+  font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.5;
+}
+.prob-list li::before{
+  content:'';flex-shrink:0;
+  width:9px;height:15px;margin-top:3px;
+  background:url("data:image/svg+xml,%3Csvg width='9' height='15' viewBox='0 0 9 15' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.83195 6.83195L1.70711 0.707107C1.07714 0.0771419 0 0.523309 0 1.41421V13.6639C0 14.5548 1.07714 15.001 1.70711 14.371L7.83196 8.24617C8.22248 7.85565 8.22248 7.22248 7.83195 6.83195Z' fill='%23C72127'/%3E%3C/svg%3E%0A") center/contain no-repeat;
+}
+.prob-right{overflow:hidden;}
+.prob-right img{width:100%;height:100%;object-fit:cover;display:block;}
+
+/* ══════════════════════════════
+   FEATURE GRID
+══════════════════════════════ */
+#feat-grid{border-top:1px solid var(--border);}
+.fg-head{
+  max-width:var(--max);margin:0 auto;
+  padding:100px 24px 64px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;
+}
+.fg-title{
+  font-family:var(--fd);
+  font-size:clamp(34px,4vw,52px);
+  font-weight:800;line-height:1.05;letter-spacing:-.04em;
+}
+.fg-desc{font-size:16px;line-height:1.78;color:var(--ink-2);}
+.fg-grid{
+  max-width:var(--max);margin:0 auto 100px;padding:0 24px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
+}
+.fg-card{
+  position:relative;display:grid;grid-template-columns:154px 1fr;gap:24px;align-items:stretch;
+  min-height:230px;padding:20px;border-radius:20px;
+  background:#f3f4f8;border:1px solid transparent;overflow:hidden;
+  transition:border-color .25s,box-shadow .25s,transform .25s,background .25s;
+  cursor:default;
+}
+.fg-card:hover{
+  background:#f7f9ff;border-color:rgba(37,99,235,.28);
+  box-shadow:0 0 0 1px rgba(13,148,136,.20),0 20px 50px rgba(37,99,235,.20),-16px 0 36px rgba(13,148,136,.18);
+  transform:translateY(-3px);
+}
+.fg-art{
+  position:relative;min-height:190px;border-radius:14px;overflow:hidden;
+  background:#e5e7eb var(--story-img) center/cover;
+  isolation:isolate;
+}
+.fg-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease,filter .35s ease;}
+.fg-card:hover .fg-art img{transform:scale(1.06);filter:saturate(1.06) contrast(1.03);}
+.fg-art::before{
+  content:attr(data-label);position:absolute;left:18px;top:18px;z-index:2;
+  padding:7px 11px;border-radius:6px;background:#fff;color:#111827;
+  font-size:10px;font-weight:800;letter-spacing:.04em;box-shadow:0 8px 20px rgba(15,23,42,.10);
+}
+.fg-art::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(15,23,42,.02),rgba(15,23,42,.38));
+  opacity:.76;transition:opacity .25s ease;
+}
+.fg-card:hover .fg-art::after{opacity:.52;}
+.fg-person{
+  position:absolute;left:14px;right:14px;bottom:14px;z-index:2;
+  display:flex;align-items:center;gap:9px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35);
+}
+.fg-person b{display:block;font-size:13px;line-height:1.15;}
+.fg-person span{display:block;font-size:11px;opacity:.82;margin-top:2px;}
+.fg-avatar-dot{width:8px;height:8px;border-radius:999px;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);}
+.fg-copy{display:flex;flex-direction:column;padding:6px 4px 2px 0;}
+.fg-n{font-size:12px;font-weight:800;color:#2563eb;letter-spacing:.1em;margin-bottom:12px;text-transform:uppercase;}
+.fg-t{font-family:var(--fd);font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin-bottom:10px;color:#111827;}
+.fg-d{font-size:15px;line-height:1.58;color:#374151;margin:0;}
+.fg-more{
+  display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;
+  transition:grid-template-rows .28s ease,opacity .24s ease,margin-top .28s ease;
+}
+.fg-more > p{overflow:hidden;font-size:13.5px;line-height:1.65;color:#475569;margin:0;}
+.fg-card:hover .fg-more{grid-template-rows:1fr;opacity:1;margin-top:14px;}
+.fg-link{
+  margin-top:auto;display:inline-flex;align-items:center;gap:10px;
+  color:#111827;font-weight:800;font-size:15px;transform:translateY(2px);
+}
+.fg-link span{opacity:0;max-width:0;overflow:hidden;white-space:nowrap;transition:opacity .2s,max-width .25s;}
+.fg-card:hover .fg-link span{opacity:1;max-width:120px;}
+
+/* ══════════════════════════════
+   FEATURE ROWS
+══════════════════════════════ */
+.feat-row{border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;}
+.feat-row.flip{direction:rtl;}.feat-row.flip > *{direction:ltr;}
+.feat-text{
+  padding:96px 80px;
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--bg);
+}
+.feat-row.alt .feat-text{background:var(--bg-tint);}
+.feat-title{
+  font-family:var(--fd);
+  font-size:clamp(30px,3.5vw,46px);
+  font-weight:800;line-height:1.08;letter-spacing:-.04em;margin-bottom:18px;
+}
+.feat-title .grad-text{
+  background:var(--grad-text);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.feat-body{font-size:15px;line-height:1.8;color:var(--ink-2);margin-bottom:26px;}
+.feat-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.feat-media{overflow:hidden;background:var(--bg-tint);position:relative;}
+
+/* chat mock */
+.chat-mock{
+  background:#0c0c0c;height:100%;min-height:380px;
+  padding:28px 22px;display:flex;flex-direction:column;gap:14px;
+}
+.cm-row{display:flex;gap:9px;align-items:flex-start;}
+.cm-av{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;overflow:hidden;
+  background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:13px;
+}
+.cm-av img{width:100%;height:100%;object-fit:cover;}
+.cm-bubble{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);
+  border-radius:4px 14px 14px 14px;
+  padding:11px 14px;font-size:12.5px;line-height:1.6;
+  color:rgba(255,255,255,.68);max-width:82%;
+}
+.cm-bubble.user{
+  background:rgba(108,71,255,.18);border:1px solid rgba(108,71,255,.3);
+  border-radius:14px 4px 14px 14px;
+  margin-left:auto;color:rgba(255,255,255,.82);
+}
+.cm-typing{display:flex;gap:4px;align-items:center;padding:6px 0;}
+.cm-typing span{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(255,255,255,.3);animation:cmDot 1.3s infinite;
+}
+.cm-typing span:nth-child(2){animation-delay:.2s;}
+.cm-typing span:nth-child(3){animation-delay:.4s;}
+@keyframes cmDot{0%,100%{opacity:.3;transform:translateY(0);}50%{opacity:1;transform:translateY(-3px);}}
+.cm-score{
+  margin-top:auto;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:12px;padding:16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cm-score-l{display:flex;flex-direction:column;gap:5px;}
+.cm-score-lbl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.2);}
+.cm-chips{display:flex;gap:5px;flex-wrap:wrap;}
+.cm-chip{
+  padding:3px 8px;border-radius:100px;
+  background:rgba(108,71,255,.15);border:1px solid rgba(108,71,255,.25);
+  font-size:10px;font-weight:700;color:#a78bfa;
+}
+.cm-score-num{
+  font-family:var(--fd);font-size:46px;font-weight:800;
+  line-height:1;letter-spacing:-.04em;
+  background:linear-gradient(135deg,#fff,rgba(255,255,255,.7));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* analytics mock */
+.analytics-mock{
+  background:#0c0c0c;height:100%;min-height:380px;
+  padding:26px 22px;display:flex;flex-direction:column;gap:18px;
+}
+.am-top{display:flex;justify-content:space-between;align-items:center;}
+.am-ttl{
+  font-family:var(--fd);font-size:17px;font-weight:700;
+  color:#fff;letter-spacing:-.02em;
+}
+.am-badge{
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;
+  background:rgba(0,184,107,.12);border:1px solid rgba(0,184,107,.22);color:#00b86b;
+}
+.am-chart{display:flex;align-items:flex-end;gap:6px;height:72px;}
+.am-bar{flex:1;border-radius:4px 4px 0 0;background:rgba(255,255,255,.07);}
+.am-bar.hi{background:linear-gradient(to top,#6c47ff,#e84dff);}
+.am-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.am-kpi{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);
+  border-radius:10px;padding:13px;
+}
+.am-kpi-v{
+  font-family:var(--fd);font-size:24px;font-weight:800;
+  letter-spacing:-.03em;line-height:1;
+  background:linear-gradient(135deg,#fff,rgba(255,255,255,.7));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.am-kpi-l{font-size:11px;font-weight:500;color:rgba(255,255,255,.3);margin-top:5px;}
+.am-cands{display:flex;flex-direction:column;gap:7px;}
+.am-cand{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 11px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.05);border-radius:9px;
+}
+.am-cav{width:26px;height:26px;border-radius:50%;overflow:hidden;flex-shrink:0;}
+.am-cav img{width:100%;height:100%;object-fit:cover;}
+.am-cname{flex:1;font-size:12px;font-weight:600;color:rgba(255,255,255,.65);}
+.am-cscore{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.4);}
+.am-cbadge{
+  padding:2px 8px;border-radius:100px;font-size:10px;font-weight:700;
+  background:rgba(0,184,107,.12);border:1px solid rgba(0,184,107,.2);color:#00b86b;
+}
+
+/* ══════════════════════════════
+   VERIFY
+══════════════════════════════ */
+#verify{border-top:1px solid var(--border);background:var(--bg-tint);}
+.verify-inner{max-width:var(--max);margin:0 auto;padding:100px 24px;}
+.verify-head{margin-bottom:56px;}
+.verify-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border-radius:20px;overflow:hidden;border:1px solid var(--border);
+}
+.vc{background:var(--bg-tint);padding:46px 38px;transition:background .2s;}
+.vc:hover{background:var(--bg-deep);}
+.vc-glyph{
+  font-family:var(--fd);font-size:60px;font-weight:800;
+  letter-spacing:-.05em;line-height:1;
+  background:var(--grad-text);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:0px;
+}
+.vc-title{font-family:var(--fd);font-size:22px;font-weight:700;letter-spacing:-.03em;margin-bottom:11px;}
+.vc-desc{font-size:14px;line-height:1.75;color:var(--ink-2);}
+
+/* ══════════════════════════════
+   HOW IT WORKS
+══════════════════════════════ */
+#hiw{border-top:1px solid var(--border);}
+.hiw-inner{max-width:var(--max);margin:0 auto;padding:100px 24px;}
+.hiw-top{text-align:center;margin-bottom:72px;}
+.hiw-title{
+  font-family:var(--fd);
+  font-size:clamp(36px,4.5vw,56px);
+  font-weight:800;line-height:1.04;letter-spacing:-.04em;
+}
+.hiw-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border-radius:20px;overflow:hidden;border:1px solid var(--border);
+}
+.hiw-step{background:var(--bg);padding:50px 40px;}
+.step-big{
+  font-family:var(--fd);font-size:108px;font-weight:800;
+  letter-spacing:-.06em;line-height:1;
+  background:var(--grad-text);opacity:.15;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:-6px;
+}
+.step-title{font-family:var(--fd);font-size:22px;font-weight:700;letter-spacing:-.03em;margin-bottom:12px;}
+.step-desc{font-size:14px;line-height:1.75;color:var(--ink-2);}
+
+/* ══════════════════════════════
+   TESTIMONIALS
+══════════════════════════════ */
+#testimonials{border-top:1px solid var(--border);padding:100px 0;overflow:hidden;}
+.test-head{max-width:var(--max);margin:0 auto 56px;padding:0 24px;}
+.test-title{
+  font-family:var(--fd);
+  font-size:clamp(34px,4.5vw,52px);
+  font-weight:800;line-height:1.04;letter-spacing:-.04em;max-width:500px;
+}
+.zen-flow{
+  max-width:var(--max);margin:0 auto;padding:0 24px;
+  display:grid;grid-template-columns:1.02fr 1fr;gap:28px;align-items:stretch;
+}
+.zen-primary{
+  background:#0f172a;color:#fff;border-radius:24px;padding:42px;
+  min-height:360px;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 24px 70px rgba(15,23,42,.18);
+}
+.zen-eyebrow{
+  display:inline-flex;width:max-content;padding:7px 12px;border-radius:999px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);
+  font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72);
+}
+.zen-primary h3{
+  font-family:var(--fd);font-size:clamp(30px,3.4vw,46px);
+  line-height:1.04;letter-spacing:-.04em;margin:26px 0 18px;
+}
+.zen-primary p{font-size:16px;line-height:1.8;color:rgba(255,255,255,.72);max-width:560px;}
+.zen-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;}
+.zen-tags span{
+  padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.1);font-size:12px;font-weight:700;color:rgba(255,255,255,.76);
+}
+.zen-steps{display:grid;gap:12px;}
+.zen-step{
+  position:relative;background:var(--bg-tint);border:1px solid var(--border);
+  border-radius:18px;padding:24px 24px 24px 70px;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.zen-step:hover{transform:translateY(-3px);border-color:rgba(13,148,136,.25);box-shadow:0 14px 40px rgba(15,23,42,.07);}
+.zen-step-num{
+  position:absolute;left:22px;top:24px;width:32px;height:32px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:#fff;border:1px solid var(--border);color:#0f766e;
+  font-size:12px;font-weight:900;
+}
+.zen-step h4{font-family:var(--fd);font-size:20px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px;color:var(--ink);}
+.zen-step p{font-size:14px;line-height:1.7;color:var(--ink-2);}
+.zen-step small{display:block;margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0f766e;}
+.test-track{
+  display:flex;gap:16px;padding:0 24px;
+  overflow-x:auto;scrollbar-width:none;cursor:grab;
+  -webkit-overflow-scrolling:touch;
+}
+.test-track::-webkit-scrollbar{display:none;}
+.test-card{
+  min-width:360px;
+  background:var(--bg-tint);border:1px solid var(--border);
+  border-radius:20px;padding:34px 30px;flex-shrink:0;
+  transition:border-color .2s,transform .25s,box-shadow .25s;
+}
+.test-card:hover{border-color:rgba(108,71,255,.25);transform:translateY(-4px);box-shadow:0 12px 40px rgba(108,71,255,.08);}
+.test-thumb{width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;position:relative;margin-bottom:22px;}
+.test-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.test-play-ov{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.22);
+}
+.test-play-ov span{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.92);
+  display:flex;align-items:center;justify-content:center;font-size:13px;
+  transition:transform .2s;
+}
+.test-play-ov:hover span{transform:scale(1.1);}
+.test-q{
+  font-family:var(--fh);font-size:15px;font-weight:500;
+  line-height:1.65;color:var(--ink);margin-bottom:22px;
+}
+.test-author{display:flex;align-items:center;gap:11px;}
+.test-av{width:38px;height:38px;border-radius:50%;object-fit:cover;}
+.test-name{font-size:13px;font-weight:700;color:var(--ink);}
+.test-role{font-size:12px;color:var(--ink-3);}
+
+/* ══════════════════════════════
+   QUOTES
+══════════════════════════════ */
+#quotes{border-top:1px solid var(--border);background:var(--bg-tint);}
+.quotes-inner{max-width:var(--max);margin:0 auto;padding:100px 24px;}
+.quotes-head{margin-bottom:48px;}
+.quotes-title{
+  font-family:var(--fd);
+  font-size:clamp(32px,4vw,50px);
+  font-weight:800;line-height:1.04;letter-spacing:-.04em;max-width:500px;
+}
+.quotes-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.qc{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:20px;padding:46px;
+  transition:border-color .2s,transform .25s,box-shadow .25s;
+}
+.qc:hover{border-color:rgba(108,71,255,.22);transform:translateY(-4px);box-shadow:0 12px 40px rgba(108,71,255,.07);}
+.qc-stars{color:var(--ink);font-size:13px;letter-spacing:2px;margin-bottom:18px;}
+.qc-q{
+  font-family:var(--fh);font-size:clamp(15px,1.8vw,20px);
+  font-weight:500;line-height:1.6;color:var(--ink);margin-bottom:30px;
+}
+.qc-author{display:flex;align-items:center;gap:12px;}
+.qc-av{width:44px;height:44px;border-radius:50%;object-fit:cover;}
+.qc-name{font-size:14px;font-weight:700;color:var(--ink);}
+.qc-role{font-size:12px;color:var(--ink-3);}
+
+/* ══════════════════════════════
+   INTEGRATIONS
+══════════════════════════════ */
+#integrations{border-top:1px solid var(--border);}
+.int-inner{max-width:var(--max);margin:0 auto;padding:100px 24px;text-align:center;}
+.int-title{
+  font-family:var(--fd);
+  font-size:clamp(30px,3.5vw,48px);
+  font-weight:800;line-height:1.04;letter-spacing:-.04em;margin-bottom:14px;
+}
+.int-sub{font-size:16px;line-height:1.7;color:var(--ink-2);margin-bottom:52px;}
+.int-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:20px;overflow:hidden;
+}
+.int-item{
+  background:var(--bg);padding:30px 14px;
+  font-family:var(--fd);font-size:13px;font-weight:700;
+  letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);
+  transition:background .2s,color .2s;
+}
+.int-item:hover{background:var(--bg-tint);color:var(--ink);}
+
+/* ══════════════════════════════
+   MANIFESTO (gradient dark)
+══════════════════════════════ */
+#manifesto{
+  border-top:1px solid var(--border);
+  position:relative;overflow:hidden;
+  padding:140px 24px;text-align:center;
+  background:#08080a;
+}
+#manifesto::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(108,71,255,.25) 0%,transparent 70%);
+}
+#manifesto::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 80% 100%,rgba(232,77,255,.12) 0%,transparent 70%);
+}
+.manifesto-inner{max-width:840px;margin:0 auto;position:relative;z-index:2;}
+.manifesto-tag{
+  display:inline-block;font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.25);margin-bottom:28px;
+}
+.manifesto-title{
+  font-family:var(--fd);
+  font-size:clamp(36px,5.5vw,68px);
+  font-weight:800;line-height:1.06;letter-spacing:-.04em;
+  color:#fff;margin-bottom:32px;
+}
+.manifesto-title .grad-text{
+  background:var(--grad-text);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.manifesto-body{font-size:17px;line-height:1.8;color:rgba(255,255,255,.42);max-width:500px;margin:0 auto;}
+
+/* ══════════════════════════════
+   PRICING
+══════════════════════════════ */
+#pricing{border-top:1px solid var(--border);background:var(--bg);}
+.pricing-inner{max-width:var(--max);margin:0 auto;padding:100px 24px;}
+.pricing-head{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:46px;}
+.pricing-title{font-family:var(--fd);font-size:clamp(34px,4vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.04em;}
+.pricing-desc{font-size:16px;line-height:1.78;color:var(--ink-2);}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.price-card{position:relative;border:1px solid var(--border);border-radius:22px;background:#fff;padding:28px;display:flex;flex-direction:column;min-height:420px;transition:transform .25s,box-shadow .25s,border-color .25s;}
+.price-card:hover{transform:translateY(-4px);border-color:rgba(37,99,235,.28);box-shadow:0 22px 60px rgba(15,23,42,.10);}
+.price-card.featured{background:#0f172a;color:#fff;border-color:#0f172a;}
+.price-badge{width:max-content;padding:6px 10px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px;}
+.price-card.featured .price-badge{background:rgba(255,255,255,.12);color:#bfdbfe;}
+.price-name{font-family:var(--fd);font-size:24px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px;}
+.price-copy{font-size:14px;line-height:1.65;color:var(--ink-2);margin-bottom:24px;}
+.price-card.featured .price-copy{color:rgba(255,255,255,.72);}
+.price-val{font-family:var(--fd);font-size:42px;font-weight:800;letter-spacing:-.05em;margin-bottom:22px;}
+.price-val span{font-size:14px;font-weight:700;color:var(--ink-3);letter-spacing:0;}
+.price-card.featured .price-val span{color:rgba(255,255,255,.56);}
+.price-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:28px;}
+.price-list li{font-size:14px;line-height:1.45;color:var(--ink-2);}
+.price-list li::before{content:"✓";font-weight:900;color:#0d9488;margin-right:8px;}
+.price-card.featured .price-list li{color:rgba(255,255,255,.78);}
+.price-cta{margin-top:auto;text-align:center;text-decoration:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;background:var(--ink);color:#fff;}
+.price-card.featured .price-cta{background:#fff;color:#0f172a;}
+
+/* ══════════════════════════════
+   FINAL CTA
+══════════════════════════════ */
+#final-cta{
+  border-top:1px solid var(--border);
+  padding:140px 24px;text-align:center;
+  position:relative;overflow:hidden;background:var(--bg-tint);
+}
+#final-cta::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(108,71,255,.07) 0%,transparent 70%);
+}
+.cta-inner{max-width:720px;margin:0 auto;position:relative;z-index:2;}
+.cta-title{
+  font-family:var(--fd);
+  font-size:clamp(48px,7.5vw,96px);
+  font-weight:800;line-height:.97;letter-spacing:-.05em;
+  color:var(--ink);margin-bottom:22px;
+}
+.cta-title .grad-text{
+  background:var(--grad-text);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.cta-body{font-size:17px;line-height:1.75;color:var(--ink-2);max-width:400px;margin:0 auto 40px;}
+.cta-actions{display:flex;align-items:center;justify-content:center;gap:12px;}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer{border-top:1px solid var(--border);background:var(--bg);padding:60px 24px 36px;}
+.ft-inner{max-width:var(--max);margin:0 auto;}
+.ft-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:56px;margin-bottom:48px;}
+.ft-logo{font-family:var(--fd);font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);display:block;margin-bottom:11px;text-decoration:none;}
+.ft-tagline{font-size:13.5px;line-height:1.7;color:var(--ink-2);max-width:240px;}
+.ft-col-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px;}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.ft-links a{font-size:13.5px;color:var(--ink-2);text-decoration:none;transition:color .15s;}
+.ft-links a:hover{color:var(--ink);}
+.ft-bot{display:flex;align-items:center;justify-content:space-between;padding-top:22px;border-top:1px solid var(--border);}
+.ft-copy{font-size:13px;color:var(--ink-3);}
+.ft-soc{display:flex;gap:18px;}
+.ft-soc a{font-size:13px;font-weight:600;color:var(--ink-3);text-decoration:none;transition:color .15s;}
+.ft-soc a:hover{color:var(--ink);}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width:860px){
+  .dock-links-wrap{display:none;}
+  .dock-sep{display:none;}
+  #hero{padding:130px 20px 80px;}
+  .expand-shell{padding:0 16px;}
+  .pui-body{grid-template-columns:1fr;}
+  .pui-panel{display:none;}
+  .metrics-head{grid-template-columns:1fr;gap:18px;}
+  .metrics-grid{grid-template-columns:repeat(2,1fr);}
+  #problem{grid-template-columns:1fr;}
+  .prob-right{display:none;}
+  .prob-left{padding:72px 24px;}
+  .fg-head{grid-template-columns:1fr;gap:16px;}
+  .fg-grid{grid-template-columns:1fr;}
+  .fg-card{grid-template-columns:132px 1fr;}
+  .zen-flow{grid-template-columns:1fr;}
+  .zen-primary{padding:30px;min-height:auto;}
+  .zen-step{padding:22px 20px 22px 62px;}
+  .zen-step-num{left:18px;top:22px;}
+  .feat-row{grid-template-columns:1fr;}
+  .feat-row.flip{direction:ltr;}
+  .feat-text{padding:72px 24px;}
+  .feat-media{display:none;}
+  .verify-grid,.hiw-grid{grid-template-columns:1fr;}
+  .quotes-grid{grid-template-columns:1fr;}
+  .int-grid{grid-template-columns:repeat(2,1fr);}
+  .pricing-head{grid-template-columns:1fr;gap:16px;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .ft-top{grid-template-columns:1fr 1fr;gap:36px;}
+}
+@media(max-width:620px){
+  .fg-card{grid-template-columns:1fr;padding:16px;}
+  .fg-art{min-height:170px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     DOCK NAV
+══════════════════════════════ -->
+<nav class="dock" id="dock">
+  <a href="#" class="dock-logo">InterviewAI</a>
+  <div class="dock-sep" id="dock-sep"></div>
+  <div class="dock-links-wrap" id="dock-links-wrap">
+    <ul class="dock-links">
+      <li><a href="#problem">Giải pháp</a></li>
+      <li><a href="#feat-grid">Tính năng</a></li>
+      <li><a href="#quotes">Khách hàng</a></li>
+      <li><a href="#pricing">Giá cả</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+  </div>
+  <a href="/auth" class="dock-cta">
+    <span class="lbl-full">Dùng thử miễn phí →</span>
+    <span class="lbl-short">Dùng thử →</span>
+  </a>
+</nav>
+
+<!-- ══════════════════════════════
+     HERO
+══════════════════════════════ -->
+<section id="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="hero-badge">
+    <span class="hero-badge-dot"></span>
+    Nền tảng luyện phỏng vấn AI cá nhân hóa
+  </div>
+
+  <h1 class="hero-h1">
+    Luyện phỏng vấn<br><span class="hero-h1-line">thông minh bắt đầu từ <span class="grad-word">đây.</span></span>
+  </h1>
+
+  <p class="hero-sub">
+    Tạo learning path theo mục tiêu nghề nghiệp, luyện trả lời với AI và nhận phản hồi rõ ràng để tự tin hơn trước buổi phỏng vấn thật.
+  </p>
+
+  <div class="hero-actions">
+    <a href="/auth" class="btn-grad">Bắt đầu miễn phí →</a>
+    <a href="#feat-grid" class="btn-stroke">Xem demo</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hs-item"><div class="hs-val">15'</div><div class="hs-lbl">Một phiên luyện tập</div></div>
+    <div class="hs-div"></div>
+    <div class="hs-item"><div class="hs-val">4</div><div class="hs-lbl">Nhóm kỹ năng</div></div>
+    <div class="hs-div"></div>
+    <div class="hs-item"><div class="hs-val">3</div><div class="hs-lbl">Bước cải thiện</div></div>
+    <div class="hs-div"></div>
+    <div class="hs-item"><div class="hs-val">1</div><div class="hs-lbl">Lộ trình riêng</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SCROLL-EXPAND DEMO
+══════════════════════════════ -->
+<section class="demo-section">
+  <div class="demo-intro">
+    <div class="label-pill reveal"><span class="label-pill-dot"></span>AI Practice Platform</div>
+    <h2 class="sec-title reveal d1">Trải nghiệm phỏng vấn<br><span class="grad-text">thế hệ mới.</span></h2>
+    <p class="sec-sub reveal d2">Một không gian luyện tập riêng tư: trả lời câu hỏi, nhận phản hồi tức thì và biết chính xác phần nào cần cải thiện tiếp.</p>
+  </div>
+  <div class="expand-shell" id="expand-demo">
+    <div class="expand-inner">
+      <div class="pui-bar">
+        <div class="pui-dots"><span></span><span></span><span></span></div>
+        <span class="pui-win-title">InterviewAI Practice · Nguyễn Minh Châu</span>
+        <span class="pui-live"><span class="pui-live-dot"></span>LIVE</span>
+      </div>
+      <div class="pui-body">
+        <div class="pui-video">
+          <div class="pui-practice-stage">
+            <div class="pui-session-top">
+              <span class="pui-session-chip"><i></i>Product Manager mock interview</span>
+              <span class="pui-session-time">12:48</span>
+            </div>
+            <div class="pui-candidate-card">
+              <div class="pui-avatar">MC</div>
+              <div class="pui-transcript-label">Candidate answer</div>
+              <div class="pui-transcript">"Tôi ưu tiên làm rõ mục tiêu dự án, chia nhỏ rủi ro và thống nhất cách đo kết quả với team trước khi triển khai."</div>
+              <div class="pui-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="pui-insights">
+              <span>STAR structure detected</span>
+              <span>Needs stronger outcome</span>
+              <span>Follow-up ready</span>
+            </div>
+          </div>
+        </div>
+        <div class="pui-panel">
+          <span class="pui-panel-label">Phản hồi luyện tập</span>
+          <div class="pui-score-row">
+            <div class="pui-score-num">87</div>
+            <div class="pui-score-meta">
+              <span class="pui-score-sub">Mức sẵn sàng</span>
+              <span class="pui-score-badge">Tiến bộ tốt</span>
+            </div>
+          </div>
+          <div class="pui-q">
+            <div class="pui-q-n">Câu 4 / 8</div>
+            <div class="pui-q-t">Hãy kể về một dự án bạn từng làm và giải thích rõ vai trò, quyết định và kết quả của bạn…</div>
+          </div>
+          <div class="pui-metrics">
+            <div class="pui-m"><span class="pui-m-n">Tự tin</span><div class="pui-m-track"><div class="pui-m-fill" style="width:91%"></div></div><span class="pui-m-v">91%</span></div>
+            <div class="pui-m"><span class="pui-m-n">Rõ ràng</span><div class="pui-m-track"><div class="pui-m-fill" style="width:85%"></div></div><span class="pui-m-v">85%</span></div>
+            <div class="pui-m"><span class="pui-m-n">Liên quan</span><div class="pui-m-track"><div class="pui-m-fill" style="width:78%"></div></div><span class="pui-m-v">78%</span></div>
+          </div>
+          <div class="pui-footer">
+            <button class="pui-btn">Luyện lại</button>
+            <button class="pui-btn-p">Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <p class="brands-label">Dành cho những người đang chuẩn bị phỏng vấn nghiêm túc</p>
+  <div class="mq-wrap">
+    <div class="mq-track">
+      <span class="mq-item">Sinh viên năm cuối</span><span class="mq-item">Fresher</span>
+      <span class="mq-item">Backend Engineer</span><span class="mq-item">Product Manager</span>
+      <span class="mq-item">Data Analyst</span><span class="mq-item">Marketing Executive</span>
+      <span class="mq-item">Career Switcher</span><span class="mq-item">Internship Candidate</span>
+      <span class="mq-item">UX Designer</span><span class="mq-item">Business Analyst</span>
+      <span class="mq-item">Sinh viên năm cuối</span><span class="mq-item">Fresher</span>
+      <span class="mq-item">Backend Engineer</span><span class="mq-item">Product Manager</span>
+      <span class="mq-item">Data Analyst</span><span class="mq-item">Marketing Executive</span>
+      <span class="mq-item">Career Switcher</span><span class="mq-item">Internship Candidate</span>
+      <span class="mq-item">UX Designer</span><span class="mq-item">Business Analyst</span>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section id="metrics">
+  <div class="metrics-inner">
+    <div class="metrics-head">
+      <div>
+        <div class="label reveal" style="margin-bottom:14px;">Tiến bộ dễ thấy</div>
+        <h2 class="metrics-title reveal d1">Luyện đúng phần yếu.<br><span class="grad-text">Tự tin hơn từng buổi.</span></h2>
+      </div>
+      <p class="metrics-desc reveal d2">Thay vì hứa hẹn kết quả tuyệt đối, InterviewAI giúp người học nhìn rõ mình đang vướng ở đâu, cần luyện gì tiếp theo và tiến bộ thế nào qua từng lần thực hành.</p>
+    </div>
+    <div class="metrics-grid">
+      <div class="mc reveal"><div class="mc-num">15'</div><div class="mc-label">Đủ để hoàn thành một phiên luyện phỏng vấn ngắn và nhận phản hồi</div></div>
+      <div class="mc reveal d1"><div class="mc-num">4</div><div class="mc-label">Nhóm kỹ năng được theo dõi: nội dung, cấu trúc, độ rõ ràng và sự tự tin</div></div>
+      <div class="mc reveal d2"><div class="mc-num">3</div><div class="mc-label">Bước học rõ ràng: hiểu điểm yếu, luyện câu trả lời, cải thiện qua phản hồi</div></div>
+      <div class="mc reveal d3"><div class="mc-num">1</div><div class="mc-label">Lộ trình cá nhân hóa theo vai trò, kinh nghiệm và mục tiêu phỏng vấn</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="prob-left">
+    <div class="label reveal" style="margin-bottom:16px;">Vấn đề hiện tại</div>
+    <h2 class="prob-title reveal d1">Giỏi chuyên môn nhưng <span class="grad-text">khó thể hiện</span> khi phỏng vấn.</h2>
+    <p class="prob-body reveal d2">Nhiều ứng viên có năng lực thật, làm việc tốt và giải quyết vấn đề nhanh, nhưng lại mất điểm vì trả lời thiếu cấu trúc, căng thẳng hoặc không biết kể câu chuyện của mình rõ ràng.</p>
+    <ul class="prob-list reveal d3">
+      <li>Có kinh nghiệm nhưng diễn đạt vòng vo, chưa đi thẳng vào trọng tâm</li>
+      <li>Không biết biến dự án đã làm thành câu trả lời có bằng chứng</li>
+      <li>Dễ căng thẳng trước câu hỏi follow-up hoặc tình huống bất ngờ</li>
+      <li>Thiếu luyện tập nên khó tạo cảm giác tự tin, rõ ràng và chuyên nghiệp</li>
+    </ul>
+  </div>
+  <div class="prob-right">
+    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=900&q=85&fit=crop" alt="">
+  </div>
+</section>
+
+<!-- FEATURE GRID -->
+<section id="feat-grid">
+  <div class="fg-head">
+    <div>
+      <div class="label reveal" style="margin-bottom:14px;">Nền tảng</div>
+      <h2 class="fg-title reveal d1">Mọi thứ bạn cần<br><span class="grad-text">trong một nơi.</span></h2>
+    </div>
+    <p class="fg-desc reveal d2">Từ luyện phỏng vấn đến lộ trình học cá nhân hóa — InterviewAI giúp người học chuẩn bị có cấu trúc hơn.</p>
+  </div>
+  <div class="fg-grid">
+    <div class="fg-card reveal">
+      <div class="fg-art" data-label="Interview"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=500&h=620&q=82&fit=crop&crop=face" alt="Candidate speaking in an interview"><div class="fg-person"><i class="fg-avatar-dot"></i><div><b>Mai Anh</b><span>Candidate interview</span></div></div></div>
+      <div class="fg-copy"><div class="fg-n">01</div><div class="fg-t">AI Interviews</div><p class="fg-d">Ứng viên bước vào một buổi phỏng vấn tự nhiên, có follow-up và nhịp hỏi như người thật.</p><div class="fg-more"><p>AI lắng nghe câu trả lời, đổi hướng câu hỏi theo ngữ cảnh và giữ trải nghiệm đủ nghiêm túc để đánh giá được năng lực thật.</p></div><div class="fg-link"><span>View the flow</span> →</div></div>
+    </div>
+    <div class="fg-card reveal d1">
+      <div class="fg-art" data-label="Screening"><img src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?w=500&h=620&q=82&fit=crop&crop=faces" alt="Recruiter reviewing candidates"><div class="fg-person"><i class="fg-avatar-dot"></i><div><b>Hiring team</b><span>Shortlist review</span></div></div></div>
+      <div class="fg-copy"><div class="fg-n">02</div><div class="fg-t">Smart Screening</div><p class="fg-d">CV, kỹ năng và tín hiệu phù hợp được gom lại thành một danh sách ưu tiên dễ đọc.</p><div class="fg-more"><p>Đội tuyển dụng không phải mở từng hồ sơ từ đầu; hệ thống giúp họ biết nên xem ai trước và vì sao.</p></div><div class="fg-link"><span>View the story</span> →</div></div>
+    </div>
+    <div class="fg-card reveal d2">
+      <div class="fg-art" data-label="Analytics"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&h=620&q=82&fit=crop&crop=face" alt="Manager reading analytics"><div class="fg-person"><i class="fg-avatar-dot"></i><div><b>Talent lead</b><span>Decision dashboard</span></div></div></div>
+      <div class="fg-copy"><div class="fg-n">03</div><div class="fg-t">Deep Analytics</div><p class="fg-d">Sau mỗi vòng, dashboard kể lại câu chuyện bằng điểm kỹ năng, hành vi và mức độ phù hợp.</p><div class="fg-more"><p>Không chỉ là con số. Hiring team thấy được ứng viên mạnh ở đâu, còn thiếu gì, và rủi ro nào cần kiểm tra tiếp.</p></div><div class="fg-link"><span>View insights</span> →</div></div>
+    </div>
+    <div class="fg-card reveal d3">
+      <div class="fg-art" data-label="Verify"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=500&h=620&q=82&fit=crop&crop=faces" alt="Professional verification conversation"><div class="fg-person"><i class="fg-avatar-dot"></i><div><b>Operations</b><span>Reference check</span></div></div></div>
+      <div class="fg-copy"><div class="fg-n">04</div><div class="fg-t">Verify</div><p class="fg-d">Bằng cấp, kinh nghiệm và tham chiếu được xác minh trước khi quyết định đi xa hơn.</p><div class="fg-more"><p>Những phần dễ tốn thời gian được tự động hóa, để người tuyển dụng tập trung vào cuộc trò chuyện quan trọng hơn.</p></div><div class="fg-link"><span>View checks</span> →</div></div>
+    </div>
+    <div class="fg-card reveal d4">
+      <div class="fg-art" data-label="Coordinator"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=500&h=620&q=82&fit=crop&crop=faces" alt="Team coordinating interview schedule"><div class="fg-person"><i class="fg-avatar-dot"></i><div><b>Recruiting ops</b><span>Schedule coordination</span></div></div></div>
+      <div class="fg-copy"><div class="fg-n">05</div><div class="fg-t">Coordinator AI</div><p class="fg-d">Lịch phỏng vấn, nhắc hẹn và cập nhật trạng thái được điều phối trong nền.</p><div class="fg-more"><p>Ứng viên nhận thông tin đúng lúc, hiring team giảm việc thủ công, và pipeline không bị nghẽn vì những bước nhỏ.</p></div><div class="fg-link"><span>View workflow</span> →</div></div>
+    </div>
+    <div class="fg-card reveal d4">
+      <div class="fg-art" data-label="Matching"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=500&h=620&q=82&fit=crop&crop=faces" alt="Candidate and hiring manager conversation"><div class="fg-person"><i class="fg-avatar-dot"></i><div><b>Final match</b><span>Role fit review</span></div></div></div>
+      <div class="fg-copy"><div class="fg-n">06</div><div class="fg-t">Talent Match</div><p class="fg-d">Vị trí và ứng viên được nối với nhau bằng nhiều tín hiệu hơn một keyword trong JD.</p><div class="fg-more"><p>Hệ thống nhìn vào kỹ năng, bối cảnh, hành vi phỏng vấn và mục tiêu nghề nghiệp để gợi ý cặp phù hợp hơn.</p></div><div class="fg-link"><span>View matches</span> →</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING PATH FLOW -->
+<section id="verify">
+  <div class="verify-inner">
+    <div class="verify-head">
+      <div class="label reveal" style="margin-bottom:14px;">Cách hoạt động</div>
+      <h2 class="sec-title reveal d1">Learning path cá nhân hóa.<br><span class="grad-text">Bắt đầu trong vài phút.</span></h2>
+    </div>
+    <div class="verify-grid">
+      <div class="vc reveal"><div class="vc-glyph">01</div><div class="vc-title">Nhập mục tiêu học tập</div><p class="vc-desc">Người dùng chia sẻ vai trò mục tiêu, kỹ năng hiện có, kinh nghiệm và lịch học mong muốn để hệ thống hiểu đúng nhu cầu.</p></div>
+      <div class="vc reveal d1"><div class="vc-glyph">02</div><div class="vc-title">AI phân tích & tổng hợp</div><p class="vc-desc">Hệ thống chọn lọc nội dung phù hợp, sắp xếp bài học theo độ ưu tiên và tạo lộ trình rõ ràng cho từng giai đoạn.</p></div>
+      <div class="vc reveal d2"><div class="vc-glyph">03</div><div class="vc-title">Bắt đầu học theo lộ trình</div><p class="vc-desc">Người dùng học từng bài, luyện tập với phản hồi tức thì và theo dõi tiến độ để biết bước tiếp theo cần tập trung.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="test-head">
+    <div class="label reveal" style="margin-bottom:16px;">ZenInterview</div>
+    <h2 class="test-title reveal d1">Luyện đúng job.<br><span class="grad-text">Không học lan man.</span></h2>
+  </div>
+  <div class="zen-flow">
+    <div class="zen-steps">
+      <div class="zen-step reveal d1">
+        <span class="zen-step-num">01</span>
+        <h4>Nghiên cứu vị trí</h4>
+        <p>Dán JD hoặc chọn một job mục tiêu. ZenInterview tách ra trách nhiệm chính, seniority, keyword kỹ năng và tiêu chí đánh giá.</p>
+        <small>JD, kỹ năng, trách nhiệm</small>
+      </div>
+      <div class="zen-step reveal d2">
+        <span class="zen-step-num">02</span>
+        <h4>Phân tích khoảng cách</h4>
+        <p>Hệ thống so hồ sơ của bạn với job đó để chỉ ra phần đã mạnh, phần cần bổ sung và câu chuyện nên chuẩn bị theo STAR.</p>
+        <small>Skill gap, STAR stories</small>
+      </div>
+      <div class="zen-step reveal d3">
+        <span class="zen-step-num">03</span>
+        <h4>Tạo lộ trình luyện</h4>
+        <p>Nhận bộ câu hỏi, mock interview và bài luyện ngắn được tuỳ chỉnh theo đúng job, kèm phản hồi để cải thiện từng lần trả lời.</p>
+        <small>Questions, mock, feedback</small>
+      </div>
+    </div>
+    <div class="zen-primary reveal">
+      <div>
+        <span class="zen-eyebrow">Job-specific preparation</span>
+        <h3>ZenInterview biến một JD cụ thể thành kế hoạch luyện phỏng vấn riêng.</h3>
+        <p>Bạn không cần đoán nên học gì trước. Hệ thống đọc yêu cầu công việc, đối chiếu với hồ sơ của bạn và gom lại thành các chủ đề cần luyện nhất.</p>
+      </div>
+      <div class="zen-tags">
+        <span>JD analysis</span>
+        <span>Skill gap</span>
+        <span>Question bank</span>
+        <span>Practice plan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section id="quotes">
+  <div class="quotes-inner">
+    <div class="quotes-head">
+      <div class="label reveal" style="margin-bottom:16px;">Người học nói gì</div>
+      <h2 class="quotes-title reveal d1">Chuẩn bị kỹ hơn<br>cho buổi <span class="grad-text">phỏng vấn.</span></h2>
+    </div>
+    <div class="quotes-grid">
+      <div class="qc reveal">
+        <div class="qc-stars">★★★★★</div>
+        <p class="qc-q">"InterviewAI giúp tôi nhìn rõ mình trả lời thiếu ở đâu. Sau vài buổi luyện, câu trả lời của tôi gọn hơn, có ví dụ hơn và bớt bị khớp khi gặp câu hỏi khó."</p>
+        <div class="qc-author"><img class="qc-av" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=80&h=80&q=80&fit=crop&crop=face" alt=""><div><div class="qc-name">Phạm Hương Giang</div><div class="qc-role">Product Manager · Hà Nội</div></div></div>
+      </div>
+      <div class="qc reveal d1">
+        <div class="qc-stars">★★★★★</div>
+        <p class="qc-q">"Trước đây tôi biết mình có kinh nghiệm nhưng nói rất lan man. Learning path giúp tôi chia nhỏ từng kỹ năng, luyện câu trả lời theo cấu trúc và tự tin hơn khi vào vòng cuối."</p>
+        <div class="qc-author"><img class="qc-av" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&q=80&fit=crop&crop=face" alt=""><div><div class="qc-name">Nguyễn Văn Đức</div><div class="qc-role">Backend Engineer · TP. Hồ Chí Minh</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section id="integrations">
+  <div class="int-inner">
+    <div class="label reveal" style="justify-content:center;margin-bottom:16px;">Tích hợp</div>
+    <h2 class="int-title reveal d1">Hoạt động liền mạch với<br>stack <span class="grad-text">của bạn.</span></h2>
+    <p class="int-sub reveal d2">33+ tích hợp ATS sẵn sàng. Triển khai trong vài giờ, không phải vài tháng.</p>
+    <div class="int-grid reveal d3">
+      <div class="int-item">Workday</div><div class="int-item">Greenhouse</div>
+      <div class="int-item">iCIMS</div><div class="int-item">Lever</div>
+      <div class="int-item">Oracle</div><div class="int-item">SAP SF</div>
+      <div class="int-item">SmartRecruiters</div><div class="int-item">Taleo</div>
+      <div class="int-item">BambooHR</div><div class="int-item">ADP</div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="manifesto-inner">
+    <span class="manifesto-tag reveal">Triết lý của InterviewAI</span>
+    <h2 class="manifesto-title reveal d1">
+      AI không thay thế<br>con người. <span class="grad-text">AI giải phóng</span><br>con người.
+    </h2>
+    <p class="manifesto-body reveal d2">Phỏng vấn tốt không chỉ là biết câu trả lời, mà là biết trình bày năng lực của mình rõ ràng. InterviewAI giúp người học luyện phần đó một cách đều đặn, có phản hồi và có định hướng.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-head">
+      <div>
+        <div class="label reveal" style="margin-bottom:14px;">Giá cả</div>
+        <h2 class="pricing-title reveal d1">Chọn gói theo nhịp<br><span class="grad-text">tuyển dụng của bạn.</span></h2>
+      </div>
+      <p class="pricing-desc reveal d2">Bắt đầu nhẹ, mở rộng khi pipeline lớn hơn. Mỗi gói đều giữ trải nghiệm ứng viên và dữ liệu đánh giá ở trung tâm.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-badge">Miễn phí</div>
+        <div class="price-name">Free</div>
+        <p class="price-copy">Dành cho người mới bắt đầu, trải nghiệm AI interview không cần thanh toán.</p>
+        <div class="price-val">0₫ <span>/ tháng</span></div>
+        <ul class="price-list"><li>5 lượt luyện tập / tháng</li><li>5 bài giảng mở khoá</li><li>5 Zen Interview / tháng</li><li>Trải nghiệm cơ bản</li></ul>
+        <a class="price-cta" href="/auth">Dùng thử miễn phí</a>
+      </div>
+      <div class="price-card featured reveal d1">
+        <div class="price-badge">Phổ biến nhất</div>
+        <div class="price-name">Pro</div>
+        <p class="price-copy">Lý tưởng cho ứng viên chuẩn bị nghiêm túc trước các vòng phỏng vấn thực tế.</p>
+        <div class="price-val">249.000₫ <span>/ tháng</span></div>
+        <ul class="price-list"><li>35 lượt luyện tập / tháng</li><li>35 bài giảng mở khoá</li><li>35 Zen Interview / tháng</li><li>Phản hồi chi tiết</li><li>Gợi ý cải thiện chuyên sâu</li></ul>
+        <a class="price-cta" href="/auth">Bắt đầu với Pro</a>
+      </div>
+      <div class="price-card reveal d2">
+        <div class="price-badge">Không giới hạn</div>
+        <div class="price-name">Max</div>
+        <p class="price-copy">Toàn quyền truy cập mọi tính năng, không giới hạn số lượt sử dụng mỗi tháng.</p>
+        <div class="price-val">540.000₫ <span>/ tháng</span></div>
+        <ul class="price-list"><li>Không giới hạn luyện tập</li><li>Không giới hạn bài giảng</li><li>Không giới hạn Zen Interview</li><li>Phản hồi chi tiết</li><li>Gợi ý cải thiện chuyên sâu</li></ul>
+        <a class="price-cta" href="/auth">Chọn Max</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="final-cta">
+  <div class="cta-inner">
+    <div class="label reveal" style="justify-content:center;margin-bottom:22px;">Bắt đầu ngay hôm nay</div>
+    <h2 class="cta-title reveal d1">Luyện phỏng vấn tốt hơn.<br><span class="grad-text">Bắt đầu từ hôm nay.</span></h2>
+    <p class="cta-body reveal d2">Tạo learning path cá nhân hóa, luyện câu trả lời với AI và theo dõi tiến bộ trước buổi phỏng vấn thật.</p>
+    <div class="cta-actions reveal d3">
+      <a href="/auth" class="btn-grad" style="font-size:15px;padding:15px 36px;">Tạo lộ trình →</a>
+      <a href="/auth" class="btn-stroke" style="font-size:15px;padding:14px 36px;">Bắt đầu miễn phí</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-top">
+      <div><a href="#" class="ft-logo">InterviewAI</a><p class="ft-tagline">Nền tảng luyện phỏng vấn và xây dựng learning path cá nhân hóa với AI.</p></div>
+      <div><div class="ft-col-h">Sản phẩm</div><ul class="ft-links"><li><a href="#">AI Interviews</a></li><li><a href="#">Screening</a></li><li><a href="#">Verify</a></li><li><a href="#">Coordinator</a></li><li><a href="#">Talent Match</a></li></ul></div>
+      <div><div class="ft-col-h">Công ty</div><ul class="ft-links"><li><a href="#">Về InterviewAI</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><div class="ft-col-h">Pháp lý</div><ul class="ft-links"><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="#">Security</a></li><li><a href="#">Cookies</a></li></ul></div>
+    </div>
+    <div class="ft-bot">
+      <p class="ft-copy">© 2025 InterviewAI. All rights reserved.</p>
+      <div class="ft-soc"><a href="#">LinkedIn</a><a href="#">Twitter</a><a href="#">Facebook</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── DOCK: collapse on scroll-down, expand on scroll-up ── */
+(function(){
+  const dock = document.getElementById('dock');
+  let lastY = 0;
+  let collapsed = false;
+  let ticking = false;
+
+  function update(y) {
+    const goingDown = y > lastY;
+    const shouldCollapse = y > 80 && goingDown;
+    const shouldExpand  = !goingDown || y <= 80;
+
+    if (shouldCollapse && !collapsed) {
+      dock.classList.add('collapsed');
+      collapsed = true;
+    } else if (shouldExpand && collapsed) {
+      dock.classList.remove('collapsed');
+      collapsed = false;
+    }
+    lastY = y;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        update(window.scrollY);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive:true });
+})();
+
+/* ── SCROLL REVEAL ── */
+const ro = new IntersectionObserver(
+  entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold:.07, rootMargin:'0px 0px -40px 0px' }
+);
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ── SCROLL-EXPAND VIDEO ── */
+(function(){
+  const shell = document.getElementById('expand-demo');
+  const inner = shell.querySelector('.expand-inner');
+  const maxPad = Math.min(64, window.innerWidth * .044);
+
+  function update() {
+    const rect = shell.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight * .65)));
+    const pad = maxPad * (1-p);
+    shell.style.paddingLeft = pad+'px';
+    shell.style.paddingRight = pad+'px';
+    inner.style.borderRadius = (22*(1-p))+'px';
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update, {passive:true});
+  update();
+})();
+
+/* ── DRAG SCROLL ── */
+(function(){
+  const tt = document.getElementById('test-track');
+  if(!tt) return;
+  let down=false, sx, sl;
+  tt.addEventListener('mousedown', e=>{ down=true; tt.style.cursor='grabbing'; sx=e.pageX-tt.offsetLeft; sl=tt.scrollLeft; });
+  ['mouseleave','mouseup'].forEach(ev=>tt.addEventListener(ev,()=>{ down=false; tt.style.cursor='grab'; }));
+  tt.addEventListener('mousemove', e=>{ if(!down)return; e.preventDefault(); tt.scrollLeft=sl-(e.pageX-tt.offsetLeft-sx)*1.5; });
+})();
+</script>
+</body>
+</html>

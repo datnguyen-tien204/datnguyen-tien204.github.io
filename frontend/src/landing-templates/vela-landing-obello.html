@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELA — Tuyển Dụng Được Dẫn Dắt Bởi AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500&family=Roboto+Slab:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --off: #f5f4f0;
+  --stone: #eeede9;
+  --black: #0d0d0d;
+  --text: #1a1a1a;
+  --muted: #737373;
+  --lighter: #a3a3a3;
+  --border: #e2e2e0;
+  --font-head: 'Roboto Slab', Georgia, serif;
+  --font-body: 'Roboto', system-ui, sans-serif;
+}
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--white);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ─── NAV ─── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  height:64px;
+  padding:0 48px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s;
+}
+nav.scrolled { border-color:var(--border); }
+.nav-logo {
+  font-family:var(--font-head);
+  font-size:19px; font-weight:800;
+  letter-spacing:-.01em;
+  color:var(--black);
+  text-decoration:none;
+}
+.nav-links { display:flex; align-items:center; gap:36px; list-style:none; }
+.nav-links a {
+  font-size:14px; font-weight:500;
+  color:var(--muted); text-decoration:none;
+  transition:color .2s;
+}
+.nav-links a:hover { color:var(--black); }
+.nav-cta {
+  background:var(--black) !important;
+  color:#fff !important;
+  padding:10px 22px !important;
+  border-radius:40px !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+  letter-spacing:.01em !important;
+  transition:opacity .2s !important;
+}
+.nav-cta:hover { opacity:.8 !important; color:#fff !important; }
+
+/* ─── HERO ─── */
+#hero {
+  min-height:100vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:140px 48px 80px;
+  background:var(--white);
+  text-align:center;
+}
+.hero-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--stone); border-radius:40px;
+  padding:6px 16px 6px 10px;
+  font-size:12px; font-weight:600; color:var(--muted);
+  letter-spacing:.02em; margin-bottom:40px;
+  opacity:0; animation:fadeUp .7s .1s ease forwards;
+}
+.hero-tag-dot { width:6px; height:6px; border-radius:50%; background:#22c55e; }
+.hero-h1 {
+  font-family:var(--font-head);
+  font-size:clamp(52px,8vw,108px);
+  font-weight:800;
+  line-height:1.0; letter-spacing:-.02em;
+  color:var(--black);
+  max-width:1000px;
+  opacity:0; animation:fadeUp .8s .25s ease forwards;
+}
+.hero-h1 em { font-style:italic; font-weight:400; color:var(--lighter); }
+.hero-sub {
+  font-size:18px; line-height:1.7; font-weight:400;
+  color:var(--muted);
+  max-width:480px; margin:32px auto 0;
+  opacity:0; animation:fadeUp .8s .4s ease forwards;
+}
+.hero-actions {
+  display:flex; align-items:center; justify-content:center; gap:16px;
+  margin-top:44px;
+  opacity:0; animation:fadeUp .8s .55s ease forwards;
+}
+.btn-pill {
+  background:var(--black); color:#fff;
+  padding:14px 32px; border-radius:40px;
+  font-family:var(--font-body); font-size:14px; font-weight:600;
+  text-decoration:none; transition:opacity .2s; border:none; cursor:pointer;
+}
+.btn-pill:hover { opacity:.8; }
+.btn-pill-outline {
+  background:transparent; color:var(--black);
+  padding:13px 32px; border-radius:40px;
+  font-family:var(--font-body); font-size:14px; font-weight:600;
+  text-decoration:none; border:1.5px solid var(--border);
+  transition:border-color .2s;
+}
+.btn-pill-outline:hover { border-color:#b0b0b0; }
+.hero-metrics {
+  display:flex; align-items:center; gap:48px; justify-content:center;
+  margin-top:68px;
+  opacity:0; animation:fadeUp .8s .7s ease forwards;
+}
+.hm-item { text-align:center; }
+.hm-num {
+  font-family:var(--font-head); font-size:36px; font-weight:800;
+  letter-spacing:-.015em; color:var(--black); line-height:1;
+}
+.hm-label { font-size:12px; font-weight:500; color:var(--lighter); margin-top:4px; }
+.hm-div { width:1px; height:32px; background:var(--border); }
+
+/* ─── SCROLL-EXPAND VIDEO DEMO ─── */
+.demo-section { padding:0 0 120px; overflow:hidden; }
+.demo-intro {
+  text-align:center; padding:0 48px 72px;
+  max-width:760px; margin:0 auto;
+}
+.label-tag {
+  display:inline-block;
+  font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:20px;
+}
+.sec-h2 {
+  font-family:var(--font-head);
+  font-size:clamp(36px,5vw,60px);
+  font-weight:800; line-height:1.02;
+  letter-spacing:-.015em; color:var(--black);
+}
+.sec-h2 em { font-style:italic; font-weight:400; color:var(--lighter); }
+.sec-body {
+  font-size:17px; line-height:1.75; color:var(--muted);
+  margin-top:20px;
+}
+.vid-expand {
+  padding:0 64px;
+  transition:padding .05s linear;
+}
+.vid-expand-inner {
+  border-radius:20px;
+  overflow:hidden;
+  background:#0d0d0d;
+  aspect-ratio:16/9;
+  position:relative;
+  transition:border-radius .05s linear;
+}
+
+/* ─── VIDEO MOCK UI ─── */
+.vm-bar {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 20px;
+  background:#181818;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.vm-dots { display:flex; gap:7px; }
+.vm-dots span {
+  width:12px; height:12px; border-radius:50%;
+}
+.vm-dots span:nth-child(1) { background:#ff5f57; }
+.vm-dots span:nth-child(2) { background:#febc2e; }
+.vm-dots span:nth-child(3) { background:#28c840; }
+.vm-title {
+  font-family:var(--font-body); font-size:13px; font-weight:500;
+  color:rgba(255,255,255,.4); letter-spacing:.02em;
+}
+.vm-live {
+  font-size:11px; font-weight:700; letter-spacing:.08em;
+  color:#22c55e;
+}
+.vm-body {
+  display:grid; grid-template-columns:1fr 340px;
+  height:calc(100% - 46px);
+  min-height:360px;
+}
+.vm-video-side {
+  position:relative; overflow:hidden;
+  background:#111;
+}
+.vm-candidate-img {
+  width:100%; height:100%; object-fit:cover;
+  opacity:.85; display:block;
+}
+.vm-video-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(135deg,transparent 60%, rgba(0,0,0,.5));
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:24px;
+  gap:10px;
+}
+.vm-name-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(255,255,255,.12); backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:8px; padding:8px 14px; align-self:flex-start;
+}
+.vm-name-text { font-size:13px; font-weight:600; color:#fff; }
+.vm-name-role { font-size:11px; color:rgba(255,255,255,.5); }
+.vm-ai-bar {
+  display:flex; align-items:center; gap:12px;
+  background:rgba(34,197,94,.15); backdrop-filter:blur(10px);
+  border:1px solid rgba(34,197,94,.3);
+  border-radius:8px; padding:8px 14px; align-self:flex-start;
+}
+.vm-ai-dot { width:6px; height:6px; border-radius:50%; background:#22c55e; animation:pulse 1.5s infinite; }
+.vm-ai-text { font-size:12px; font-weight:600; color:#22c55e; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+.vm-panel {
+  background:#161616;
+  border-left:1px solid rgba(255,255,255,.06);
+  padding:28px 24px;
+  display:flex; flex-direction:column; gap:20px; overflow:hidden;
+}
+.vm-panel-label {
+  font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:rgba(255,255,255,.25);
+}
+.vm-score-row {
+  display:flex; align-items:center; gap:14px;
+}
+.vm-score-big {
+  font-family:var(--font-head); font-size:52px; font-weight:800;
+  color:#fff; line-height:1; letter-spacing:-.02em;
+}
+.vm-score-info { display:flex; flex-direction:column; gap:4px; }
+.vm-score-label { font-size:12px; font-weight:500; color:rgba(255,255,255,.35); }
+.vm-score-badge {
+  background:rgba(34,197,94,.15); border:1px solid rgba(34,197,94,.3);
+  color:#22c55e; padding:3px 10px; border-radius:40px;
+  font-size:11px; font-weight:700;
+}
+.vm-q-box {
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+  border-radius:10px; padding:16px;
+}
+.vm-q-num { font-size:10px; font-weight:700; color:rgba(255,255,255,.3); letter-spacing:.08em; margin-bottom:8px; text-transform:uppercase; }
+.vm-q-text { font-size:13px; line-height:1.6; color:rgba(255,255,255,.75); }
+.vm-metrics-grid {
+  display:flex; flex-direction:column; gap:10px;
+}
+.vm-metric-row {
+  display:flex; align-items:center; justify-content:space-between;
+}
+.vm-metric-name { font-size:12px; color:rgba(255,255,255,.4); font-weight:500; }
+.vm-metric-bar-wrap { flex:1; margin:0 12px; }
+.vm-metric-bar {
+  height:3px; background:rgba(255,255,255,.08); border-radius:2px; overflow:hidden;
+}
+.vm-metric-fill { height:100%; border-radius:2px; background:#fff; }
+.vm-metric-val { font-size:12px; font-weight:700; color:rgba(255,255,255,.7); }
+.vm-footer {
+  margin-top:auto; padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.06);
+  display:flex; gap:8px;
+}
+.vm-btn-sm {
+  flex:1; padding:9px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+  border-radius:7px; font-size:12px; font-weight:600;
+  color:rgba(255,255,255,.6); text-align:center; cursor:pointer;
+  transition:background .2s;
+}
+.vm-btn-sm:hover { background:rgba(255,255,255,.12); }
+.vm-btn-primary-sm {
+  flex:1; padding:9px;
+  background:#fff; border-radius:7px;
+  font-size:12px; font-weight:700; color:#0d0d0d; text-align:center; cursor:pointer;
+  border:none;
+}
+
+/* ─── BRAND STRIP ─── */
+#brand-strip {
+  padding:72px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.strip-label {
+  text-align:center;
+  font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--lighter); margin-bottom:40px;
+}
+.marquee-wrap {
+  overflow:hidden;
+  mask:linear-gradient(to right,transparent 0%,black 10%,black 90%,transparent 100%);
+  -webkit-mask:linear-gradient(to right,transparent 0%,black 10%,black 90%,transparent 100%);
+}
+.marquee-track {
+  display:flex; gap:72px; align-items:center;
+  animation:marquee 28s linear infinite;
+  width:max-content;
+}
+.marquee-track:hover { animation-play-state:paused; }
+@keyframes marquee {
+  0% { transform:translateX(0); }
+  100% { transform:translateX(-50%); }
+}
+.logo-item {
+  font-family:var(--font-head);
+  font-size:15px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--border); white-space:nowrap;
+  transition:color .3s; cursor:default;
+}
+.logo-item:hover { color:#b0b0b0; }
+
+/* ─── METRICS ─── */
+#metrics { padding:120px 48px; background:var(--white); }
+.metrics-inner { max-width:1280px; margin:0 auto; }
+.metrics-top {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:80px; align-items:end; margin-bottom:80px;
+}
+.metrics-h2 {
+  font-family:var(--font-head);
+  font-size:clamp(38px,4.5vw,58px);
+  font-weight:800; line-height:1.04; letter-spacing:-.015em;
+}
+.metrics-h2 em { font-style:italic; font-weight:400; color:var(--lighter); }
+.metrics-desc { font-size:17px; line-height:1.75; color:var(--muted); }
+.metrics-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); }
+.m-card {
+  background:var(--white); padding:56px 44px;
+  transition:background .25s;
+}
+.m-card:hover { background:var(--off); }
+.m-num {
+  font-family:var(--font-head);
+  font-size:clamp(48px,5.5vw,72px);
+  font-weight:800; color:var(--black);
+  line-height:1; letter-spacing:-.02em; margin-bottom:12px;
+}
+.m-label { font-size:14px; font-weight:400; color:var(--muted); line-height:1.6; }
+
+/* ─── PROBLEM ─── */
+#problem {
+  display:grid; grid-template-columns:1fr 1fr;
+  min-height:80vh;
+  border-top:1px solid var(--border);
+}
+.prob-text {
+  padding:120px 80px 120px 80px;
+  display:flex; flex-direction:column; justify-content:center;
+  background:var(--off);
+}
+.prob-h2 {
+  font-family:var(--font-head);
+  font-size:clamp(36px,4vw,54px);
+  font-weight:800; line-height:1.05;
+  letter-spacing:-.015em; margin-bottom:32px;
+}
+.prob-h2 em { font-style:italic; font-weight:400; color:var(--lighter); }
+.prob-body {
+  font-size:16px; line-height:1.8; color:var(--muted); margin-bottom:44px;
+}
+.prob-list { list-style:none; display:flex; flex-direction:column; gap:14px; }
+.prob-list li {
+  display:flex; align-items:center; gap:14px;
+  font-size:15px; color:var(--text); line-height:1.5; font-weight:500;
+}
+.prob-list li::before {
+  content:''; display:block; width:20px; height:1px;
+  background:var(--border); flex-shrink:0;
+}
+.prob-img { position:relative; overflow:hidden; }
+.prob-img img { width:100%; height:100%; object-fit:cover; display:block; }
+
+/* ─── PLATFORM FEATURES ─── */
+#platform { padding:120px 48px; background:var(--white); border-top:1px solid var(--border); }
+.plat-inner { max-width:1280px; margin:0 auto; }
+.plat-head {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:80px; align-items:end; margin-bottom:80px;
+}
+.plat-h2 {
+  font-family:var(--font-head);
+  font-size:clamp(36px,4.5vw,56px);
+  font-weight:800; line-height:1.04; letter-spacing:-.015em;
+}
+.plat-desc { font-size:16px; line-height:1.8; color:var(--muted); }
+.plat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); }
+.plat-feat {
+  padding:52px 44px; background:var(--white);
+  transition:background .25s; cursor:default;
+}
+.plat-feat:hover { background:var(--off); }
+.pf-num {
+  font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--lighter); margin-bottom:32px;
+}
+.pf-title {
+  font-family:var(--font-head);
+  font-size:26px; font-weight:700; line-height:1.2;
+  letter-spacing:-.02em; margin-bottom:16px;
+}
+.pf-desc { font-size:14px; line-height:1.78; color:var(--muted); }
+
+/* ─── FEATURE SPLIT (video version) ─── */
+.feat-section {
+  border-top:1px solid var(--border);
+  padding:120px 48px;
+  background:var(--white);
+}
+.feat-section.alt { background:var(--off); }
+.feat-section-inner {
+  max-width:1280px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:100px; align-items:center;
+}
+.feat-section-inner.flip { direction:rtl; }
+.feat-section-inner.flip > * { direction:ltr; }
+.feat-text {}
+.feat-h2 {
+  font-family:var(--font-head);
+  font-size:clamp(32px,3.8vw,50px);
+  font-weight:800; line-height:1.05;
+  letter-spacing:-.015em; margin-bottom:24px;
+}
+.feat-h2 em { font-style:italic; font-weight:400; color:var(--lighter); }
+.feat-body { font-size:16px; line-height:1.8; color:var(--muted); margin-bottom:36px; }
+.feat-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.feat-chip {
+  padding:6px 14px; border-radius:40px;
+  border:1.5px solid var(--border);
+  font-size:12px; font-weight:600; color:var(--muted);
+}
+.feat-media {
+  border-radius:16px; overflow:hidden;
+  background:var(--stone);
+  aspect-ratio:4/3;
+  position:relative;
+}
+.feat-media img {
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+/* Small inline video mock */
+.feat-vid-mock {
+  border-radius:14px; overflow:hidden;
+  background:#0d0d0d;
+  aspect-ratio:16/10;
+  position:relative;
+}
+.feat-vid-bar {
+  display:flex; align-items:center; gap:8px;
+  padding:10px 16px; background:#171717;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.feat-vid-dots { display:flex; gap:5px; }
+.feat-vid-dots span { width:9px; height:9px; border-radius:50%; }
+.feat-vid-dots span:nth-child(1){ background:#ff5f57; }
+.feat-vid-dots span:nth-child(2){ background:#febc2e; }
+.feat-vid-dots span:nth-child(3){ background:#28c840; }
+.feat-vid-title { font-size:11px; font-weight:500; color:rgba(255,255,255,.3); }
+.feat-vid-body {
+  padding:20px;
+  display:flex; flex-direction:column; gap:12px;
+  height:calc(100% - 38px);
+}
+.feat-vid-row {
+  display:flex; align-items:center; gap:10px;
+}
+.feat-vid-av {
+  width:32px; height:32px; border-radius:50%;
+  background:rgba(255,255,255,.1); overflow:hidden; flex-shrink:0;
+}
+.feat-vid-av img { width:100%; height:100%; object-fit:cover; }
+.feat-vid-bubble {
+  background:rgba(255,255,255,.06); border-radius:10px 10px 10px 2px;
+  padding:10px 14px; flex:1;
+  font-size:12px; line-height:1.5; color:rgba(255,255,255,.65);
+}
+.feat-vid-bubble.ai {
+  background:rgba(255,255,255,.04); border-radius:10px 10px 2px 10px;
+  color:rgba(255,255,255,.4); border:1px solid rgba(255,255,255,.06);
+}
+.feat-vid-typing {
+  display:flex; gap:4px; align-items:center;
+  padding:8px 0;
+}
+.feat-vid-typing span {
+  width:5px; height:5px; border-radius:50%;
+  background:rgba(255,255,255,.3); animation:typingDot 1.2s infinite;
+}
+.feat-vid-typing span:nth-child(2){ animation-delay:.2s; }
+.feat-vid-typing span:nth-child(3){ animation-delay:.4s; }
+@keyframes typingDot { 0%,100%{opacity:.3;transform:translateY(0);} 50%{opacity:1;transform:translateY(-3px);} }
+.feat-vid-score {
+  margin-top:auto;
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+  border-radius:10px; padding:14px 16px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.feat-vid-score-label { font-size:11px; font-weight:600; color:rgba(255,255,255,.3); text-transform:uppercase; letter-spacing:.07em; }
+.feat-vid-score-val { font-family:var(--font-head); font-size:28px; font-weight:800; color:#fff; letter-spacing:-.015em; }
+.feat-vid-badges { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+.feat-vid-badge {
+  padding:3px 8px; border-radius:20px; font-size:10px; font-weight:700;
+  background:rgba(34,197,94,.15); border:1px solid rgba(34,197,94,.3);
+  color:#22c55e;
+}
+
+/* ─── VERIFY ─── */
+#verify {
+  padding:120px 48px;
+  background:var(--off);
+  border-top:1px solid var(--border);
+}
+.verify-inner { max-width:1280px; margin:0 auto; }
+.verify-head { margin-bottom:72px; }
+.verify-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); }
+.v-card {
+  padding:52px 44px; background:var(--off);
+  position:relative; overflow:hidden;
+  transition:background .25s;
+}
+.v-card:hover { background:var(--stone); }
+.v-glyph {
+  font-family:var(--font-head); font-size:72px; font-weight:800;
+  color:var(--border); line-height:1; margin-bottom:-8px;
+  letter-spacing:-.02em;
+}
+.v-title {
+  font-family:var(--font-head); font-size:24px;
+  font-weight:700; line-height:1.2;
+  letter-spacing:-.02em; margin-bottom:14px;
+}
+.v-desc { font-size:14px; line-height:1.78; color:var(--muted); }
+
+/* ─── HOW IT WORKS ─── */
+#hiw {
+  padding:120px 48px;
+  background:var(--white);
+  border-top:1px solid var(--border);
+}
+.hiw-inner { max-width:1280px; margin:0 auto; }
+.hiw-top { text-align:center; margin-bottom:96px; }
+.hiw-h2 {
+  font-family:var(--font-head);
+  font-size:clamp(40px,5vw,64px);
+  font-weight:800; line-height:1.04;
+  letter-spacing:-.02em;
+}
+.hiw-h2 em { font-style:italic; font-weight:400; color:var(--lighter); }
+.hiw-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--border); }
+.hiw-step { padding:56px 44px; background:var(--white); }
+.step-num {
+  font-family:var(--font-head);
+  font-size:100px; font-weight:800;
+  letter-spacing:-.06em; line-height:1;
+  color:var(--stone); margin-bottom:-10px;
+}
+.step-title {
+  font-family:var(--font-head); font-size:22px; font-weight:700;
+  letter-spacing:-.02em; margin-bottom:14px;
+}
+.step-desc { font-size:14px; line-height:1.78; color:var(--muted); }
+
+/* ─── EVALUATE / ANALYTICS ─── */
+#evaluate {
+  padding:120px 48px;
+  background:var(--off);
+  border-top:1px solid var(--border);
+}
+.eval-inner {
+  max-width:1280px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:100px; align-items:center;
+}
+.eval-h2 {
+  font-family:var(--font-head);
+  font-size:clamp(36px,4.5vw,54px);
+  font-weight:800; line-height:1.04;
+  letter-spacing:-.015em; margin-bottom:28px;
+}
+.eval-h2 em { font-style:italic; font-weight:400; color:var(--lighter); }
+.eval-p { font-size:16px; line-height:1.8; color:var(--muted); margin-bottom:44px; }
+.eval-list { list-style:none; display:flex; flex-direction:column; gap:18px; }
+.eval-item { display:flex; align-items:flex-start; gap:16px; }
+.eval-check {
+  width:22px; height:22px; border-radius:50%;
+  border:1.5px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; margin-top:2px;
+}
+.eval-check svg { width:11px; height:11px; stroke:var(--muted); fill:none; stroke-width:2.5; }
+.eval-text { font-size:15px; line-height:1.65; color:var(--text); font-weight:500; }
+/* Analytics mock */
+.analytics-mock {
+  border-radius:16px; overflow:hidden;
+  background:#0d0d0d;
+  padding:28px;
+}
+.am-header {
+  display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;
+}
+.am-title { font-family:var(--font-head); font-size:16px; font-weight:700; color:#fff; }
+.am-badge {
+  font-size:11px; font-weight:700; padding:4px 10px;
+  background:rgba(34,197,94,.15); border:1px solid rgba(34,197,94,.3);
+  border-radius:20px; color:#22c55e;
+}
+.am-chart {
+  display:flex; align-items:flex-end; gap:8px; height:100px; margin-bottom:24px;
+}
+.am-bar {
+  flex:1; border-radius:4px 4px 0 0;
+  background:rgba(255,255,255,.1); position:relative;
+  transition:background .2s;
+}
+.am-bar.active { background:rgba(255,255,255,.85); }
+.am-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.am-stat { border-top:1px solid rgba(255,255,255,.08); padding-top:14px; }
+.am-stat-val { font-family:var(--font-head); font-size:24px; font-weight:800; color:#fff; letter-spacing:-.015em; }
+.am-stat-label { font-size:11px; font-weight:500; color:rgba(255,255,255,.4); margin-top:4px; }
+
+/* ─── TESTIMONIALS ─── */
+#testimonials {
+  padding:120px 0;
+  background:var(--white);
+  border-top:1px solid var(--border);
+  overflow:hidden;
+}
+.test-head { padding:0 48px; max-width:1280px; margin:0 auto 72px; }
+.test-h2 {
+  font-family:var(--font-head);
+  font-size:clamp(36px,4.5vw,56px);
+  font-weight:800; line-height:1.04;
+  letter-spacing:-.02em; max-width:520px;
+}
+.test-h2 em { font-style:italic; font-weight:400; color:var(--lighter); }
+.test-grid {
+  display:flex; gap:20px; padding:0 48px;
+  overflow-x:auto; scrollbar-width:none; cursor:grab;
+  -webkit-overflow-scrolling:touch;
+}
+.test-grid::-webkit-scrollbar { display:none; }
+.test-card {
+  min-width:380px;
+  background:var(--off);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:40px 36px; flex-shrink:0;
+  transition:border-color .25s;
+}
+.test-card:hover { border-color:#c0c0c0; }
+.test-thumb {
+  width:100%; aspect-ratio:16/9;
+  border-radius:10px; overflow:hidden;
+  position:relative; margin-bottom:28px;
+}
+.test-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.test-play {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.25);
+}
+.test-play-btn {
+  width:52px; height:52px; border-radius:50%;
+  background:rgba(255,255,255,.9);
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; color:var(--black);
+  transition:transform .2s; cursor:pointer;
+}
+.test-play-btn:hover { transform:scale(1.1); }
+.test-q {
+  font-family:var(--font-head); font-size:17px;
+  font-weight:500; line-height:1.6;
+  letter-spacing:-.01em;
+  color:var(--text); margin-bottom:28px;
+}
+.test-author { display:flex; align-items:center; gap:14px; }
+.test-avatar { width:42px; height:42px; border-radius:50%; object-fit:cover; }
+.test-name { font-size:14px; font-weight:700; color:var(--black); }
+.test-role { font-size:12px; color:var(--muted); }
+
+/* ─── CUSTOMER QUOTES ─── */
+#cquotes {
+  padding:120px 48px;
+  background:var(--off);
+  border-top:1px solid var(--border);
+}
+.cq-inner { max-width:1280px; margin:0 auto; }
+.cq-top { margin-bottom:64px; }
+.cq-h2 {
+  font-family:var(--font-head);
+  font-size:clamp(36px,4.5vw,54px);
+  font-weight:800; line-height:1.04;
+  letter-spacing:-.02em; max-width:520px;
+}
+.cq-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.cq-card {
+  padding:52px; border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--white);
+  transition:border-color .25s, transform .3s;
+}
+.cq-card:hover { border-color:#c0c0c0; transform:translateY(-4px); }
+.cq-stars { color:var(--black); font-size:14px; letter-spacing:2px; margin-bottom:24px; }
+.cq-q {
+  font-family:var(--font-head);
+  font-size:clamp(18px,2vw,24px);
+  font-weight:500; line-height:1.55;
+  letter-spacing:-.02em;
+  color:var(--text); margin-bottom:36px;
+}
+.cq-aut { display:flex; align-items:center; gap:14px; }
+.cq-av { width:48px; height:48px; border-radius:50%; object-fit:cover; }
+.cq-nm { font-size:14px; font-weight:700; color:var(--black); }
+.cq-co { font-size:12px; color:var(--muted); }
+
+/* ─── INTEGRATIONS ─── */
+#integrations {
+  padding:120px 48px;
+  background:var(--white);
+  border-top:1px solid var(--border);
+}
+.int-inner { max-width:1280px; margin:0 auto; text-align:center; }
+.int-h2 {
+  font-family:var(--font-head);
+  font-size:clamp(32px,4vw,52px);
+  font-weight:800; line-height:1.04;
+  letter-spacing:-.015em; margin-bottom:20px;
+}
+.int-h2 em { font-style:italic; font-weight:400; color:var(--lighter); }
+.int-sub {
+  font-size:16px; line-height:1.75;
+  color:var(--muted); margin-bottom:64px;
+}
+.int-grid {
+  display:grid; grid-template-columns:repeat(5,1fr);
+  gap:1px; background:var(--border);
+  border:1px solid var(--border); border-radius:14px; overflow:hidden;
+}
+.int-item {
+  background:var(--white); padding:36px 20px;
+  font-family:var(--font-head); font-size:14px; font-weight:700;
+  letter-spacing:.04em; text-transform:uppercase;
+  color:var(--lighter); text-align:center;
+  transition:all .25s;
+}
+.int-item:hover { background:var(--off); color:var(--text); }
+
+/* ─── MANIFESTO (dark) ─── */
+#manifesto {
+  padding:160px 48px;
+  background:var(--black);
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+.manifesto-cnt { max-width:880px; margin:0 auto; }
+.manifesto-tag {
+  display:inline-block;
+  font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:rgba(255,255,255,.3); margin-bottom:36px;
+}
+.manifesto-h2 {
+  font-family:var(--font-head);
+  font-size:clamp(38px,5.5vw,72px);
+  font-weight:800; line-height:1.05;
+  letter-spacing:-.02em; color:#fff; margin-bottom:44px;
+}
+.manifesto-h2 em { font-style:italic; font-weight:400; color:rgba(255,255,255,.45); }
+.manifesto-p {
+  font-size:17px; line-height:1.82;
+  color:rgba(255,255,255,.45);
+  max-width:540px; margin:0 auto;
+}
+
+/* ─── FINAL CTA ─── */
+#final-cta {
+  padding:160px 48px;
+  background:var(--off);
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+.fcta-cnt { max-width:820px; margin:0 auto; }
+.fcta-h2 {
+  font-family:var(--font-head);
+  font-size:clamp(48px,7vw,96px);
+  font-weight:800; line-height:.96;
+  letter-spacing:-.02em; color:var(--black); margin-bottom:28px;
+}
+.fcta-h2 em { font-style:italic; font-weight:400; color:var(--lighter); }
+.fcta-p {
+  font-size:17px; line-height:1.78; color:var(--muted);
+  max-width:440px; margin:0 auto 52px;
+}
+.fcta-acts { display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; }
+
+/* ─── FOOTER ─── */
+footer {
+  background:var(--white);
+  border-top:1px solid var(--border);
+  padding:72px 48px 48px;
+}
+.ft-inner { max-width:1280px; margin:0 auto; }
+.ft-top {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:60px; margin-bottom:64px;
+}
+.ft-logo { font-family:var(--font-head); font-size:18px; font-weight:800; letter-spacing:-.01em; color:var(--black); display:block; margin-bottom:14px; }
+.ft-tagline { font-size:14px; line-height:1.7; color:var(--muted); max-width:260px; }
+.ft-col-h { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--lighter); margin-bottom:20px; }
+.ft-links { list-style:none; display:flex; flex-direction:column; gap:12px; }
+.ft-links a { font-size:14px; color:var(--muted); text-decoration:none; transition:color .2s; }
+.ft-links a:hover { color:var(--black); }
+.ft-bottom {
+  display:flex; align-items:center; justify-content:space-between;
+  padding-top:28px; border-top:1px solid var(--border);
+}
+.ft-copy { font-size:13px; color:var(--lighter); }
+.ft-socials { display:flex; gap:24px; }
+.ft-social { font-size:13px; font-weight:600; color:var(--lighter); text-decoration:none; transition:color .2s; }
+.ft-social:hover { color:var(--black); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.reveal {
+  opacity:0; transform:translateY(36px);
+  transition:opacity .75s ease, transform .75s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1 { transition-delay:.1s; }
+.d2 { transition-delay:.2s; }
+.d3 { transition-delay:.32s; }
+.d4 { transition-delay:.46s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width:900px) {
+  nav { padding:0 24px; }
+  .nav-links { display:none; }
+  #hero { padding:120px 24px 72px; }
+  .vid-expand { padding:0 20px; }
+  .hero-metrics { gap:28px; flex-wrap:wrap; }
+  #metrics { padding:72px 24px; }
+  .metrics-top { grid-template-columns:1fr; gap:24px; }
+  .metrics-grid { grid-template-columns:repeat(2,1fr); }
+  #problem { grid-template-columns:1fr; }
+  .prob-img { display:none; }
+  .prob-text { padding:72px 28px; }
+  .plat-head { grid-template-columns:1fr; gap:20px; }
+  .plat-grid { grid-template-columns:1fr; }
+  .feat-section { padding:80px 24px; }
+  .feat-section-inner { grid-template-columns:1fr; gap:48px; }
+  .feat-section-inner.flip { direction:ltr; }
+  .verify-grid { grid-template-columns:1fr; }
+  .hiw-steps { grid-template-columns:1fr; }
+  .eval-inner { grid-template-columns:1fr; gap:48px; }
+  .test-grid { padding:0 24px; }
+  .cq-grid { grid-template-columns:1fr; }
+  .int-grid { grid-template-columns:repeat(2,1fr); }
+  .ft-top { grid-template-columns:1fr 1fr; gap:40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Vela</a>
+  <ul class="nav-links">
+    <li><a href="#">Giải pháp</a></li>
+    <li><a href="#">Tính năng</a></li>
+    <li><a href="#">Khách hàng</a></li>
+    <li><a href="#">Giá cả</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#" class="nav-cta">Dùng thử miễn phí</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section id="hero">
+  <div class="hero-tag">
+    <span class="hero-tag-dot"></span>
+    Nền tảng phỏng vấn AI · Thế hệ mới
+  </div>
+  <h1 class="hero-h1">
+    Tuyển dụng<br>được dẫn dắt<br>bởi <em>trí tuệ nhân tạo.</em>
+  </h1>
+  <p class="hero-sub">
+    Tự động hóa phỏng vấn, sàng lọc chính xác và đánh giá ứng viên công bằng — tất cả trong một nền tảng.
+  </p>
+  <div class="hero-actions">
+    <a href="#" class="btn-pill">Bắt đầu miễn phí →</a>
+    <a href="#" class="btn-pill-outline">Xem demo</a>
+  </div>
+  <div class="hero-metrics">
+    <div class="hm-item">
+      <div class="hm-num">93%</div>
+      <div class="hm-label">Giảm thời gian tuyển</div>
+    </div>
+    <div class="hm-div"></div>
+    <div class="hm-item">
+      <div class="hm-num">4.8×</div>
+      <div class="hm-label">Hiệu quả đánh giá</div>
+    </div>
+    <div class="hm-div"></div>
+    <div class="hm-item">
+      <div class="hm-num">250+</div>
+      <div class="hm-label">Doanh nghiệp tin dùng</div>
+    </div>
+    <div class="hm-div"></div>
+    <div class="hm-item">
+      <div class="hm-num">40K+</div>
+      <div class="hm-label">Ứng viên được phỏng vấn</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SCROLL-EXPAND VIDEO DEMO ═══════════════════════ -->
+<section class="demo-section">
+  <div class="demo-intro reveal">
+    <span class="label-tag">Nền tảng AI phỏng vấn</span>
+    <h2 class="sec-h2">Trải nghiệm phỏng vấn<br><em>thế hệ mới</em></h2>
+    <p class="sec-body">Giao diện phỏng vấn AI thông minh, phân tích realtime, đánh giá đa chiều — tất cả được thiết kế để mang lại trải nghiệm tự nhiên nhất.</p>
+  </div>
+  <div class="vid-expand" id="vid-expand-hero">
+    <div class="vid-expand-inner">
+      <div class="vm-bar">
+        <div class="vm-dots"><span></span><span></span><span></span></div>
+        <span class="vm-title">Vela AI Interview Platform</span>
+        <span class="vm-live">● LIVE</span>
+      </div>
+      <div class="vm-body">
+        <div class="vm-video-side">
+          <img class="vm-candidate-img"
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=80&fit=crop&crop=face"
+            alt="Candidate">
+          <div class="vm-video-overlay">
+            <div class="vm-name-badge">
+              <div>
+                <div class="vm-name-text">Nguyễn Minh Châu</div>
+                <div class="vm-name-role">Senior Product Manager</div>
+              </div>
+            </div>
+            <div class="vm-ai-bar">
+              <span class="vm-ai-dot"></span>
+              <span class="vm-ai-text">AI đang phân tích câu trả lời...</span>
+            </div>
+          </div>
+        </div>
+        <div class="vm-panel">
+          <div class="vm-panel-label">Đánh giá realtime</div>
+          <div class="vm-score-row">
+            <div class="vm-score-big">87</div>
+            <div class="vm-score-info">
+              <div class="vm-score-label">Điểm tổng hợp</div>
+              <div class="vm-score-badge">Xuất sắc</div>
+            </div>
+          </div>
+          <div class="vm-q-box">
+            <div class="vm-q-num">Câu hỏi 4 / 8</div>
+            <div class="vm-q-text">Hãy mô tả một tình huống bạn đã lãnh đạo một nhóm vượt qua thách thức lớn trong dự án...</div>
+          </div>
+          <div class="vm-metrics-grid">
+            <div class="vm-metric-row">
+              <span class="vm-metric-name">Tự tin</span>
+              <div class="vm-metric-bar-wrap"><div class="vm-metric-bar"><div class="vm-metric-fill" style="width:91%"></div></div></div>
+              <span class="vm-metric-val">91%</span>
+            </div>
+            <div class="vm-metric-row">
+              <span class="vm-metric-name">Rõ ràng</span>
+              <div class="vm-metric-bar-wrap"><div class="vm-metric-bar"><div class="vm-metric-fill" style="width:85%"></div></div></div>
+              <span class="vm-metric-val">85%</span>
+            </div>
+            <div class="vm-metric-row">
+              <span class="vm-metric-name">Liên quan</span>
+              <div class="vm-metric-bar-wrap"><div class="vm-metric-bar"><div class="vm-metric-fill" style="width:78%"></div></div></div>
+              <span class="vm-metric-val">78%</span>
+            </div>
+          </div>
+          <div class="vm-footer">
+            <div class="vm-btn-sm">Bỏ qua</div>
+            <div class="vm-btn-primary-sm">Câu tiếp theo →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ BRAND STRIP ═══════════════════════ -->
+<section id="brand-strip">
+  <p class="strip-label">Được tin dùng bởi các doanh nghiệp hàng đầu Việt Nam</p>
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="logo-item">Vingroup</span>
+      <span class="logo-item">FPT Software</span>
+      <span class="logo-item">VNG Corporation</span>
+      <span class="logo-item">Masan Group</span>
+      <span class="logo-item">Techcombank</span>
+      <span class="logo-item">MoMo</span>
+      <span class="logo-item">VinFast</span>
+      <span class="logo-item">Shopee</span>
+      <span class="logo-item">Grab Vietnam</span>
+      <span class="logo-item">TPBank</span>
+      <span class="logo-item">Vingroup</span>
+      <span class="logo-item">FPT Software</span>
+      <span class="logo-item">VNG Corporation</span>
+      <span class="logo-item">Masan Group</span>
+      <span class="logo-item">Techcombank</span>
+      <span class="logo-item">MoMo</span>
+      <span class="logo-item">VinFast</span>
+      <span class="logo-item">Shopee</span>
+      <span class="logo-item">Grab Vietnam</span>
+      <span class="logo-item">TPBank</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ METRICS ═══════════════════════ -->
+<section id="metrics">
+  <div class="metrics-inner">
+    <div class="metrics-top">
+      <div>
+        <span class="label-tag reveal">Kết quả thực tế</span>
+        <h2 class="metrics-h2 reveal d1">Số liệu không biết nói <em>dối.</em></h2>
+      </div>
+      <p class="metrics-desc reveal d2">Những con số từ các khách hàng đang dùng Vela mỗi ngày để tuyển dụng nhanh hơn và thông minh hơn.</p>
+    </div>
+    <div class="metrics-grid">
+      <div class="m-card reveal">
+        <div class="m-num">8×</div>
+        <div class="m-label">Phỏng vấn nhiều ứng viên hơn<br>trong cùng thời gian</div>
+      </div>
+      <div class="m-card reveal d1">
+        <div class="m-num">93%</div>
+        <div class="m-label">Giảm thời gian từ<br>apply đến offer</div>
+      </div>
+      <div class="m-card reveal d2">
+        <div class="m-num">99%</div>
+        <div class="m-label">Độ chính xác trong<br>đánh giá kỹ năng</div>
+      </div>
+      <div class="m-card reveal d3">
+        <div class="m-num">40K+</div>
+        <div class="m-label">Ứng viên được phỏng vấn<br>thành công</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ PROBLEM ═══════════════════════ -->
+<section id="problem">
+  <div class="prob-text">
+    <span class="label-tag reveal">Vấn đề hiện tại</span>
+    <h2 class="prob-h2 reveal d1">Tuyển dụng truyền thống đang <em>kìm hãm</em> tăng trưởng.</h2>
+    <p class="prob-body reveal d2">
+      Mỗi vị trí mất trung bình 42 ngày. Chi phí tuyển dụng trung bình 4.700 USD. Và 75% nhà tuyển dụng đã bỏ lỡ ứng viên tài năng vì quy trình quá chậm.
+    </p>
+    <ul class="prob-list reveal d3">
+      <li>Phỏng vấn điện thoại tốn hàng giờ mỗi ngày</li>
+      <li>Đánh giá thiếu nhất quán giữa các interviewer</li>
+      <li>Ứng viên rời bỏ vì quy trình quá dài</li>
+      <li>Khó mở rộng khi cần tuyển số lượng lớn</li>
+    </ul>
+  </div>
+  <div class="prob-img">
+    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=900&q=80&fit=crop" alt="Recruitment challenge">
+  </div>
+</section>
+
+<!-- ═══════════════════════ PLATFORM FEATURES ═══════════════════════ -->
+<section id="platform">
+  <div class="plat-inner">
+    <div class="plat-head">
+      <div>
+        <span class="label-tag reveal">Nền tảng toàn diện</span>
+        <h2 class="plat-h2 reveal d1">Mọi thứ bạn cần<br><em>trong một nơi.</em></h2>
+      </div>
+      <p class="plat-desc reveal d2">Từ screening tự động đến phân tích sâu ứng viên — Vela bao phủ toàn bộ quy trình tuyển dụng của bạn.</p>
+    </div>
+    <div class="plat-grid">
+      <div class="plat-feat reveal">
+        <div class="pf-num">01</div>
+        <div class="pf-title">AI Interviews</div>
+        <p class="pf-desc">Phỏng vấn video tự động với AI tự nhiên, đặt câu hỏi thông minh và lắng nghe câu trả lời như một interviewer thực thụ.</p>
+      </div>
+      <div class="plat-feat reveal d1">
+        <div class="pf-num">02</div>
+        <div class="pf-title">Smart Screening</div>
+        <p class="pf-desc">Lọc CV, kiểm tra kỹ năng và xếp hạng ứng viên tự động trước khi bất kỳ human nào dành thời gian xem.</p>
+      </div>
+      <div class="plat-feat reveal d2">
+        <div class="pf-num">03</div>
+        <div class="pf-title">Deep Analytics</div>
+        <p class="pf-desc">Dashboard phân tích chi tiết từng ứng viên: điểm kỹ năng, phong thái giao tiếp, độ phù hợp văn hóa và tiềm năng phát triển.</p>
+      </div>
+      <div class="plat-feat reveal d3">
+        <div class="pf-num">04</div>
+        <div class="pf-title">Verify</div>
+        <p class="pf-desc">Xác minh thông tin ứng viên tự động — bằng cấp, kinh nghiệm làm việc và tham chiếu, tất cả trong vài phút.</p>
+      </div>
+      <div class="plat-feat reveal d4">
+        <div class="pf-num">05</div>
+        <div class="pf-title">Coordinator AI</div>
+        <p class="pf-desc">Agent AI tự động lên lịch phỏng vấn, gửi nhắc nhở và điều phối toàn bộ lịch trình giữa ứng viên và hiring team.</p>
+      </div>
+      <div class="plat-feat reveal d4">
+        <div class="pf-num">06</div>
+        <div class="pf-title">Talent Match</div>
+        <p class="pf-desc">Công cụ matching thông minh kết nối ứng viên phù hợp nhất với vị trí tuyển dụng dựa trên hàng trăm tín hiệu dữ liệu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FEATURE: AI INTERVIEW ═══════════════════════ -->
+<section class="feat-section">
+  <div class="feat-section-inner">
+    <div class="feat-text">
+      <span class="label-tag reveal">AI Interviews</span>
+      <h2 class="feat-h2 reveal d1">Phỏng vấn tự nhiên như<br>với <em>người thật.</em></h2>
+      <p class="feat-body reveal d2">AI của Vela không chỉ đặt câu hỏi có sẵn — nó lắng nghe, hiểu ngữ cảnh và đặt các câu hỏi follow-up thông minh dựa trên câu trả lời của ứng viên.</p>
+      <div class="feat-chips reveal d3">
+        <span class="feat-chip">Tiếng Việt & Tiếng Anh</span>
+        <span class="feat-chip">Video + Audio</span>
+        <span class="feat-chip">Real-time analysis</span>
+        <span class="feat-chip">Adaptive questions</span>
+      </div>
+    </div>
+    <div class="feat-vid-mock reveal d2">
+      <div class="feat-vid-bar">
+        <div class="feat-vid-dots"><span></span><span></span><span></span></div>
+        <span class="feat-vid-title">Vela Interview — Câu hỏi thích nghi</span>
+      </div>
+      <div class="feat-vid-body">
+        <div class="feat-vid-row">
+          <div class="feat-vid-av" style="background:#2a2a3a;display:flex;align-items:center;justify-content:center;font-size:14px;">🤖</div>
+          <div class="feat-vid-bubble ai">Bạn vừa đề cập đến "ownership" trong dự án. Hãy chia sẻ thêm về cách bạn giải quyết xung đột với team khi đó?</div>
+        </div>
+        <div class="feat-vid-row" style="justify-content:flex-end;">
+          <div class="feat-vid-bubble" style="border-radius:10px 2px 10px 10px;">Khi đó tôi đã tổ chức một buổi họp riêng với từng thành viên để hiểu quan điểm của họ, sau đó...</div>
+          <div class="feat-vid-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&q=80&fit=crop&crop=face" alt=""></div>
+        </div>
+        <div class="feat-vid-row">
+          <div class="feat-vid-av" style="background:#2a2a3a;display:flex;align-items:center;justify-content:center;font-size:14px;">🤖</div>
+          <div class="feat-vid-typing">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="feat-vid-score">
+          <div>
+            <div class="feat-vid-score-label">Communication Score</div>
+            <div class="feat-vid-badges">
+              <span class="feat-vid-badge">Empathetic</span>
+              <span class="feat-vid-badge">Structured</span>
+            </div>
+          </div>
+          <div class="feat-vid-score-val">94</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FEATURE: ANALYTICS ═══════════════════════ -->
+<section class="feat-section alt">
+  <div class="feat-section-inner flip">
+    <div class="feat-text">
+      <span class="label-tag reveal">Deep Analytics</span>
+      <h2 class="feat-h2 reveal d1">Quyết định dựa trên<br><em>dữ liệu thực.</em></h2>
+      <p class="feat-body reveal d2">Không còn đánh giá cảm tính. Mỗi ứng viên nhận được hàng trăm data points về kỹ năng, thái độ, tiềm năng — được phân tích bởi AI được train trên hàng triệu cuộc phỏng vấn.</p>
+      <div class="feat-chips reveal d3">
+        <span class="feat-chip">Skills mapping</span>
+        <span class="feat-chip">Bias detection</span>
+        <span class="feat-chip">Predictive scoring</span>
+        <span class="feat-chip">Benchmarking</span>
+      </div>
+    </div>
+    <div class="analytics-mock reveal d2">
+      <div class="am-header">
+        <span class="am-title">Báo cáo phỏng vấn</span>
+        <span class="am-badge">↑ 24% tháng này</span>
+      </div>
+      <div class="am-chart">
+        <div class="am-bar" style="height:45%"></div>
+        <div class="am-bar" style="height:60%"></div>
+        <div class="am-bar" style="height:40%"></div>
+        <div class="am-bar" style="height:75%"></div>
+        <div class="am-bar" style="height:55%"></div>
+        <div class="am-bar active" style="height:90%"></div>
+        <div class="am-bar" style="height:68%"></div>
+      </div>
+      <div class="am-stats">
+        <div class="am-stat">
+          <div class="am-stat-val">248</div>
+          <div class="am-stat-label">Ứng viên</div>
+        </div>
+        <div class="am-stat">
+          <div class="am-stat-val">6.4</div>
+          <div class="am-stat-label">Ngày avg</div>
+        </div>
+        <div class="am-stat">
+          <div class="am-stat-val">91%</div>
+          <div class="am-stat-label">Hài lòng</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ VERIFY SECTION ═══════════════════════ -->
+<section id="verify">
+  <div class="verify-inner">
+    <div class="verify-head">
+      <span class="label-tag reveal">Verify</span>
+      <h2 class="sec-h2 reveal d1">Xác minh mọi thứ.<br><em>Tin tưởng mọi người.</em></h2>
+    </div>
+    <div class="verify-grid">
+      <div class="v-card reveal">
+        <div class="v-glyph">01</div>
+        <div class="v-title">Xác minh bằng cấp</div>
+        <p class="v-desc">Kết nối trực tiếp với các trường đại học và tổ chức cấp bằng để xác minh chứng chỉ trong vài phút thay vì vài tuần.</p>
+      </div>
+      <div class="v-card reveal d1">
+        <div class="v-glyph">02</div>
+        <div class="v-title">Kinh nghiệm làm việc</div>
+        <p class="v-desc">Tự động liên hệ với employer cũ và thu thập phản hồi có cấu trúc về hiệu suất làm việc của ứng viên.</p>
+      </div>
+      <div class="v-card reveal d2">
+        <div class="v-glyph">03</div>
+        <div class="v-title">Reference Check AI</div>
+        <p class="v-desc">AI tự động thực hiện reference check qua email hoặc video call, tổng hợp insights và phát hiện red flags tiềm ẩn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ HOW IT WORKS ═══════════════════════ -->
+<section id="hiw">
+  <div class="hiw-inner">
+    <div class="hiw-top">
+      <span class="label-tag reveal">Cách hoạt động</span>
+      <h2 class="hiw-h2 reveal d1">Đơn giản.<br><em>Mạnh mẽ.</em> Hiệu quả.</h2>
+    </div>
+    <div class="hiw-steps">
+      <div class="hiw-step reveal">
+        <div class="step-num">1</div>
+        <div class="step-title">Thiết lập vị trí tuyển dụng</div>
+        <p class="step-desc">Mô tả công việc, kỹ năng cần thiết và tiêu chí đánh giá. Vela AI tự động tạo bộ câu hỏi phỏng vấn phù hợp và tiêu chí chấm điểm.</p>
+      </div>
+      <div class="hiw-step reveal d1">
+        <div class="step-num">2</div>
+        <div class="step-title">Ứng viên tự phỏng vấn</div>
+        <p class="step-desc">Ứng viên nhận link và thực hiện phỏng vấn video với AI bất cứ lúc nào, bất cứ nơi đâu — không cần lịch hẹn, không cần chờ đợi.</p>
+      </div>
+      <div class="hiw-step reveal d2">
+        <div class="step-num">3</div>
+        <div class="step-title">Nhận kết quả & quyết định</div>
+        <p class="step-desc">Hiring manager nhận báo cáo chi tiết cho từng ứng viên kèm điểm số, highlights và khuyến nghị — chỉ cần focus vào top candidates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ EVALUATE ═══════════════════════ -->
+<section id="evaluate">
+  <div class="eval-inner">
+    <div class="eval-text">
+      <span class="label-tag reveal">Đánh giá đa chiều</span>
+      <h2 class="eval-h2 reveal d1">Nhìn sâu hơn<br>vào từng <em>ứng viên.</em></h2>
+      <p class="eval-p reveal d2">Vela không chỉ phân tích nội dung câu trả lời — chúng tôi phân tích cả cách trình bày, ngôn ngữ cơ thể, giọng điệu và hàng chục tín hiệu phi ngôn ngữ khác.</p>
+      <ul class="eval-list reveal d3">
+        <li class="eval-item">
+          <span class="eval-check"><svg viewBox="0 0 14 14"><polyline points="2,7 5.5,11 12,3"/></svg></span>
+          <span class="eval-text">Phân tích ngôn ngữ tự nhiên (NLP) tiếng Việt và tiếng Anh</span>
+        </li>
+        <li class="eval-item">
+          <span class="eval-check"><svg viewBox="0 0 14 14"><polyline points="2,7 5.5,11 12,3"/></svg></span>
+          <span class="eval-text">Computer vision phân tích biểu cảm và ngôn ngữ cơ thể</span>
+        </li>
+        <li class="eval-item">
+          <span class="eval-check"><svg viewBox="0 0 14 14"><polyline points="2,7 5.5,11 12,3"/></svg></span>
+          <span class="eval-text">Vocal analysis phát hiện sự tự tin và lo lắng</span>
+        </li>
+        <li class="eval-item">
+          <span class="eval-check"><svg viewBox="0 0 14 14"><polyline points="2,7 5.5,11 12,3"/></svg></span>
+          <span class="eval-text">Bias detection đảm bảo đánh giá công bằng và nhất quán</span>
+        </li>
+      </ul>
+    </div>
+    <div class="analytics-mock reveal d2" style="background:#0d0d0d;border-radius:16px;padding:28px;">
+      <div class="am-header" style="margin-bottom:20px;">
+        <span class="am-title">Phân tích ứng viên</span>
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=40&h=40&q=80&fit=crop&crop=face" style="width:32px;height:32px;border-radius:50%;object-fit:cover;" alt="">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;">
+          <span style="font-size:13px;font-weight:600;color:rgba(255,255,255,.6);">Communication</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:80px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;"><div style="width:91%;height:100%;background:#fff;border-radius:2px;"></div></div>
+            <span style="font-size:13px;font-weight:700;color:#fff;">91%</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;">
+          <span style="font-size:13px;font-weight:600;color:rgba(255,255,255,.6);">Problem Solving</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:80px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;"><div style="width:84%;height:100%;background:#fff;border-radius:2px;"></div></div>
+            <span style="font-size:13px;font-weight:700;color:#fff;">84%</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;">
+          <span style="font-size:13px;font-weight:600;color:rgba(255,255,255,.6);">Leadership</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:80px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;"><div style="width:77%;height:100%;background:#fff;border-radius:2px;"></div></div>
+            <span style="font-size:13px;font-weight:700;color:#fff;">77%</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;">
+          <span style="font-size:13px;font-weight:600;color:rgba(255,255,255,.6);">Cultural Fit</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:80px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;"><div style="width:93%;height:100%;background:#22c55e;border-radius:2px;"></div></div>
+            <span style="font-size:13px;font-weight:700;color:#22c55e;">93%</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:14px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:10px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.07em;">Khuyến nghị</span>
+        <span style="font-size:13px;font-weight:700;color:#22c55e;">Mời vòng 2 ✓</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ TESTIMONIALS ═══════════════════════ -->
+<section id="testimonials">
+  <div class="test-head">
+    <span class="label-tag reveal">Ứng viên nói gì</span>
+    <h2 class="test-h2 reveal d1">Trải nghiệm <em>thực sự</em> tốt hơn.</h2>
+  </div>
+  <div class="test-grid" id="test-grid">
+    <div class="test-card">
+      <div class="test-thumb">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=640&q=80&fit=crop" alt="">
+        <div class="test-play"><div class="test-play-btn">▶</div></div>
+      </div>
+      <p class="test-q">"Tôi phỏng vấn lúc 11 giờ đêm sau khi con ngủ. Không cần xin nghỉ làm, không cần lo lắng về múi giờ. Vela thực sự linh hoạt và thoải mái."</p>
+      <div class="test-author">
+        <img class="test-avatar" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=120&h=120&q=80&fit=crop&crop=face" alt="">
+        <div>
+          <div class="test-name">Lê Hoàng Nam</div>
+          <div class="test-role">Engineering Manager · Hà Nội</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-thumb">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=640&q=80&fit=crop" alt="">
+        <div class="test-play"><div class="test-play-btn">▶</div></div>
+      </div>
+      <p class="test-q">"Quy trình phỏng vấn rất tự nhiên và chuyên nghiệp. Tôi thậm chí không nhận ra mình đang nói chuyện với AI cho đến khi kết thúc."</p>
+      <div class="test-author">
+        <img class="test-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&q=80&fit=crop&crop=face" alt="">
+        <div>
+          <div class="test-name">Trần Quang Minh</div>
+          <div class="test-role">Senior Engineer · TP. HCM</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-thumb">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=640&q=80&fit=crop" alt="">
+        <div class="test-play"><div class="test-play-btn">▶</div></div>
+      </div>
+      <p class="test-q">"Lần đầu tiên trong nhiều năm tìm việc, tôi cảm thấy quy trình tuyển dụng thực sự tôn trọng thời gian của ứng viên."</p>
+      <div class="test-author">
+        <img class="test-avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&h=120&q=80&fit=crop&crop=face" alt="">
+        <div>
+          <div class="test-name">Lê Thanh Hà</div>
+          <div class="test-role">Marketing Manager · Đà Nẵng</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CUSTOMER QUOTES ═══════════════════════ -->
+<section id="cquotes">
+  <div class="cq-inner">
+    <div class="cq-top">
+      <span class="label-tag reveal">Doanh nghiệp nói gì</span>
+      <h2 class="cq-h2 reveal d1">Những người đã thay đổi<br><em>cách tuyển dụng.</em></h2>
+    </div>
+    <div class="cq-grid">
+      <div class="cq-card reveal">
+        <div class="cq-stars">★★★★★</div>
+        <p class="cq-q">"Vela đã thay đổi hoàn toàn cách chúng tôi tiếp cận tuyển dụng khối lượng lớn. Những ứng viên xuất sắc mà trước đây có thể bị bỏ lỡ — nay đều được phát hiện."</p>
+        <div class="cq-aut">
+          <img class="cq-av" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=120&h=120&q=80&fit=crop&crop=face" alt="">
+          <div>
+            <div class="cq-nm">Phạm Hương Giang</div>
+            <div class="cq-co">Head of Talent · Vingroup</div>
+          </div>
+        </div>
+      </div>
+      <div class="cq-card reveal d1">
+        <div class="cq-stars">★★★★★</div>
+        <p class="cq-q">"Chúng tôi rút ngắn thời gian từ apply đến offer xuống còn 6 ngày. Con số không tưởng với quy mô tuyển dụng trước đây của FPT Software."</p>
+        <div class="cq-aut">
+          <img class="cq-av" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&q=80&fit=crop&crop=face" alt="">
+          <div>
+            <div class="cq-nm">Nguyễn Văn Đức</div>
+            <div class="cq-co">Talent Director · FPT Software</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ INTEGRATIONS ═══════════════════════ -->
+<section id="integrations">
+  <div class="int-inner">
+    <span class="label-tag reveal" style="display:block;margin-bottom:20px;">Tích hợp</span>
+    <h2 class="int-h2 reveal d1">
+      Hoạt động liền mạch với<br>stack tuyển dụng của bạn.
+    </h2>
+    <p class="int-sub reveal d2">
+      33+ tích hợp ATS sẵn sàng. Triển khai trong vài giờ, không phải vài tháng.
+    </p>
+    <div class="int-grid reveal d3">
+      <div class="int-item">Workday</div>
+      <div class="int-item">Greenhouse</div>
+      <div class="int-item">iCIMS</div>
+      <div class="int-item">Lever</div>
+      <div class="int-item">Oracle</div>
+      <div class="int-item">SAP SF</div>
+      <div class="int-item">SmartRecruiters</div>
+      <div class="int-item">Taleo</div>
+      <div class="int-item">BambooHR</div>
+      <div class="int-item">ADP</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ MANIFESTO (dark) ═══════════════════════ -->
+<section id="manifesto">
+  <div class="manifesto-cnt">
+    <span class="manifesto-tag reveal">Triết lý của Vela</span>
+    <h2 class="manifesto-h2 reveal d1">
+      AI không thay thế con người.<br>
+      <em>AI giải phóng con người</em><br>
+      để làm điều<br>chỉ con người làm được.
+    </h2>
+    <p class="manifesto-p reveal d2">
+      Tuyển dụng là về kết nối — giữa người và người, giữa tiềm năng và cơ hội. Vela đảm nhận phần lặp lại để đội ngũ của bạn tập trung vào phần có ý nghĩa nhất.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FINAL CTA ═══════════════════════ -->
+<section id="final-cta">
+  <div class="fcta-cnt">
+    <span class="label-tag reveal" style="display:block;margin-bottom:24px;">Bắt đầu ngay hôm nay</span>
+    <h2 class="fcta-h2 reveal d1">
+      Tuyển nhanh hơn.<br><em>Đánh giá tốt hơn.</em><br>Giữ tính người.
+    </h2>
+    <p class="fcta-p reveal d2">
+      Đưa AI vào quy trình tuyển dụng để tạo trải nghiệm nhanh hơn, công bằng hơn — mà không đánh mất yếu tố con người.
+    </p>
+    <div class="fcta-acts reveal d3">
+      <a href="#" class="btn-pill" style="font-size:15px;padding:16px 40px;">Request Demo →</a>
+      <a href="#" class="btn-pill-outline" style="font-size:15px;padding:16px 40px;">Bắt đầu miễn phí</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-top">
+      <div>
+        <span class="ft-logo">Vela</span>
+        <p class="ft-tagline">Nền tảng tuyển dụng được dẫn dắt bởi AI — thông minh hơn, công bằng hơn, nhanh hơn.</p>
+      </div>
+      <div>
+        <div class="ft-col-h">Sản phẩm</div>
+        <ul class="ft-links">
+          <li><a href="#">AI Interviews</a></li>
+          <li><a href="#">Screening</a></li>
+          <li><a href="#">Verify</a></li>
+          <li><a href="#">Coordinator</a></li>
+          <li><a href="#">Talent Match</a></li>
+          <li><a href="#">Analytics</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-h">Công ty</div>
+        <ul class="ft-links">
+          <li><a href="#">Về Vela</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-h">Pháp lý</div>
+        <ul class="ft-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p class="ft-copy">© 2025 Vela AI Inc. All rights reserved.</p>
+      <div class="ft-socials">
+        <a href="#" class="ft-social">LinkedIn</a>
+        <a href="#" class="ft-social">Twitter</a>
+        <a href="#" class="ft-social">Facebook</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── NAV SCROLL
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ─── SCROLL REVEAL
+const revEls = document.querySelectorAll('.reveal');
+const revObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+revEls.forEach(el => revObs.observe(el));
+
+// ─── VIDEO EXPAND ON SCROLL (Obello-style)
+function initVideoExpand() {
+  const wraps = document.querySelectorAll('.vid-expand');
+
+  const update = () => {
+    wraps.forEach(wrap => {
+      const inner = wrap.querySelector('.vid-expand-inner');
+      if (!inner) return;
+
+      const rect = wrap.getBoundingClientRect();
+      const vh = window.innerHeight;
+
+      // progress: 0 when just entering viewport, 1 when centered
+      const raw = (vh - rect.top) / (vh * 0.72);
+      const p = Math.max(0, Math.min(1, raw));
+
+      const maxPad = Math.min(64, window.innerWidth * 0.05);
+      const hPad = maxPad * (1 - p);
+      const radius = 20 * (1 - p);
+
+      wrap.style.paddingLeft = hPad + 'px';
+      wrap.style.paddingRight = hPad + 'px';
+      inner.style.borderRadius = radius + 'px';
+    });
+  };
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+initVideoExpand();
+
+// ─── TESTIMONIAL DRAG-SCROLL
+const tg = document.getElementById('test-grid');
+if (tg) {
+  let isDown = false, sx, sl;
+  tg.addEventListener('mousedown', e => {
+    isDown = true; tg.style.cursor = 'grabbing';
+    sx = e.pageX - tg.offsetLeft; sl = tg.scrollLeft;
+  });
+  ['mouseleave','mouseup'].forEach(ev => tg.addEventListener(ev, () => {
+    isDown = false; tg.style.cursor = 'grab';
+  }));
+  tg.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    e.preventDefault();
+    tg.scrollLeft = sl - (e.pageX - tg.offsetLeft - sx) * 1.6;
+  });
+}
+
+// ─── ANIMATE METRICS BARS (enter viewport)
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.am-bar').forEach((bar, i) => {
+        bar.style.transition = `height 0.6s ${i * 0.08}s ease`;
+      });
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.analytics-mock').forEach(el => barObs.observe(el));
+</script>
+</body>
+</html>
