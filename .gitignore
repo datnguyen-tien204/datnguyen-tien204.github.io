@@ -9,6 +9,7 @@ dist-ssr
 Thumbs.db
 
 *.pdf
+!public/cv.pdf
 
 # Temp extraction/migration scripts
 extract_*.py

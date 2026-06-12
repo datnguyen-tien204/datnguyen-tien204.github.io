@@ -414,6 +414,10 @@ function HomePage() {
                   className="flex items-center gap-2 rounded-xl border border-outline/40 bg-surface-container-lowest px-6 py-3 text-[14px] font-bold text-on-surface transition-all hover:border-primary/40 hover:bg-surface-container-low md:px-7 md:py-3.5">
                   {t.btnPublications}
                 </NavLink>
+                <a href="/cv.pdf" download
+                  className="flex items-center gap-2 rounded-xl border border-outline/40 bg-surface-container-lowest px-6 py-3 text-[14px] font-bold text-on-surface transition-all hover:border-primary/40 hover:bg-surface-container-low md:px-7 md:py-3.5">
+                  <Icon name="download" className="text-[18px] text-primary" /> {t.btnCV}
+                </a>
               </div>
 
               {/* Stats strip */}
@@ -453,7 +457,7 @@ function HomePage() {
                 <div className="aspect-[4/5] max-h-[420px] overflow-hidden rounded-[1.5rem] border border-outline-variant/20 md:max-h-none">
                   <img
                     alt="Tien-Dat Nguyen"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                     src="/img_dat.jpg"
                   />
                 </div>
