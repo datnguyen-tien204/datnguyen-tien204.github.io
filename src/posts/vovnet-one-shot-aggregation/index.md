@@ -1,11 +1,11 @@
 ---
 title: "VoVNet - One-shot Aggregation hiệu quả hơn DenseNet"
-date: "2024-11-25"
+date: "2024-03-11"
 category: "Deep Learning"
 tags: ["VoVNet", "OSA", "One-shot Aggregation", "MAC", "GPU Efficiency", "DenseNet"]
 readTime: "15 phút đọc"
 excerpt: "VoVNet phân tích điểm yếu của DenseNet về Memory Access Cost (MAC) và hiệu suất GPU, từ đó đề xuất One-shot Aggregation (OSA) module: tổng hợp feature một lần duy nhất ở lớp cuối thay vì kết nối dày đặc mọi lớp."
-coverImage: "images/ch2_p30_img1.png"
+coverImage: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1200&q=80"
 featured: false
 ---
 

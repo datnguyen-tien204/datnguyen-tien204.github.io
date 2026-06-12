@@ -1,11 +1,11 @@
 ---
 title: "InceptionNet - Học đặc trưng đa tỉ lệ song song"
-date: "2024-11-23"
+date: "2023-11-04"
 category: "Deep Learning"
 tags: ["InceptionNet", "GoogLeNet", "Inception Module", "CNN", "ImageNet"]
 readTime: "8 phút đọc"
 excerpt: "InceptionNet (GoogLeNet, 2014) - kiến trúc CNN của Google giành ILSVRC 2014, sử dụng các khối Inception để học song song đặc trưng ở nhiều tỉ lệ khác nhau qua các tích chập 1×1, 3×3, 5×5."
-coverImage: "images/ch2_p24_img1.png"
+coverImage: "https://images.unsplash.com/photo-1644088379091-d574269d422f?w=1200&q=80"
 featured: false
 ---
 

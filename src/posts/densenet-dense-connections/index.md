@@ -1,11 +1,11 @@
 ---
 title: "DenseNet - Kết nối dày đặc giữa tất cả các lớp"
-date: "2024-11-24"
+date: "2023-09-02"
 category: "Deep Learning"
 tags: ["DenseNet", "Dense Connection", "CNN", "Growth Rate", "Concatenation"]
 readTime: "9 phút đọc"
 excerpt: "DenseNet mở rộng ý tưởng của ResNet lên một bước mới: thay vì cộng feature maps, DenseNet concatenate (ghép kênh) output của TẤT CẢ các lớp trước vào lớp hiện tại, giúp tái sử dụng đặc trưng tối đa."
-coverImage: "images/ch2_p26_img1.png"
+coverImage: "https://images.unsplash.com/photo-1664447972779-316251bd8bd7?w=1200&q=80"
 featured: false
 ---
 

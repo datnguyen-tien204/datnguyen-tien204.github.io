@@ -1,11 +1,11 @@
 ---
 title: "ResNet - Mạng nơ-ron tích chập với kết nối tắt"
-date: "2024-11-22"
+date: "2023-12-21"
 category: "Deep Learning"
 tags: ["ResNet", "Residual Network", "Vanishing Gradient", "Skip Connection", "CNN"]
 readTime: "10 phút đọc"
 excerpt: "ResNet (2015) - kiến trúc giành giải ILSVRC 2015 với top-5 error chỉ 3.57%, giải quyết bài toán Vanishing Gradient bằng kết nối tắt (shortcut connection) xuyên qua nhiều lớp."
-coverImage: "images/ch2_p23_img1.png"
+coverImage: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80"
 featured: false
 ---
 

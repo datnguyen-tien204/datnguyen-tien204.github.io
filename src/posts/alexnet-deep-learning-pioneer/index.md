@@ -1,12 +1,12 @@
 ---
 title: "AlexNet - Tiên phong của Deep Learning hiện đại"
-date: "2024-11-20"
+date: "2023-08-26"
 category: "Deep Learning"
 tags: ["AlexNet", "CNN", "ImageNet", "ReLU", "Dropout"]
 readTime: "10 phút đọc"
 excerpt: "AlexNet (2012) - mạng CNN đã thay đổi hoàn toàn lĩnh vực Computer Vision, với kiến trúc 5 conv layers, ReLU, Overlapping MaxPool và Dropout để giảm overfitting."
-coverImage: "images/ch2_p16_img1.png"
-featured: true
+coverImage: "https://images.unsplash.com/photo-1655890006065-edefcd764af6?w=1200&q=80"
+featured: false
 ---
 
 

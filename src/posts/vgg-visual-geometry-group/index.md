@@ -1,11 +1,11 @@
 ---
 title: "VGG - Visual Geometry Group và ý tưởng kernel 3×3"
-date: "2024-11-21"
+date: "2024-02-20"
 category: "Deep Learning"
 tags: ["VGG", "VGG16", "CNN", "ImageNet", "Deep Learning"]
 readTime: "7 phút đọc"
 excerpt: "VGG16 (2014) - kiến trúc CNN từ Đại học Oxford, đạt 92.7% top-5 accuracy trên ImageNet bằng cách xếp chồng các kernel 3×3 nhỏ thay vì dùng kernel lớn như AlexNet."
-coverImage: "images/ch2_p20_img1.png"
+coverImage: "https://images.unsplash.com/photo-1674027444485-cec3da58eef4?w=1200&q=80"
 featured: false
 ---
 

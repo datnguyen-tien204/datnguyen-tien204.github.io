@@ -1,11 +1,11 @@
 ---
 title: "RepVGG - Re-parameterization: đa nhánh khi train, đơn nhánh khi inference"
-date: "2024-11-26"
+date: "2023-11-23"
 category: "Deep Learning"
 tags: ["RepVGG", "Re-parameterization", "VGG", "Multi-branch", "Inference Optimization"]
 readTime: "12 phút đọc"
 excerpt: "RepVGG kết hợp ưu điểm của cả hai thế giới: kiến trúc đa nhánh (ResNet-style) trong quá trình training để học tốt hơn, và kiến trúc đơn nhánh (VGG-style) thuần 3×3 conv khi inference để chạy nhanh hơn. Cầu nối là kỹ thuật re-parameterization."
-coverImage: "images/ch2_p32_img1.png"
+coverImage: "https://images.unsplash.com/photo-1545987796-200677ee1011?w=1200&q=80"
 featured: false
 ---
 

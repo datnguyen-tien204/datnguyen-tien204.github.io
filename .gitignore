@@ -9,3 +9,21 @@ dist-ssr
 Thumbs.db
 
 *.pdf
+
+# Temp extraction/migration scripts
+extract_*.py
+scan_*.py
+read_raw*.py
+split_*.py
+migrate_posts.py
+randomize_dates.py
+update_covers.py
+f.py
+
+# Extracted raw data
+*_raw.json
+*_raw2.json
+chapter_*.txt
+
+# Local scratch
+img_dat.jpg
