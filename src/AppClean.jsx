@@ -320,7 +320,7 @@ function Footer() {
           <div className="text-center md:text-left">
             <div className="mb-1 text-[15px] font-bold text-on-surface">Tien-Dat Nguyen</div>
             <p className="text-[13px] text-outline">
-              © 2025 · UTEHY Vision and Learning Lab
+              © 2026 · UTEHY Vision and Learning Lab
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2.5">
@@ -1256,7 +1256,7 @@ function PublicationsPage() {
                 desc: 'First open-source audio-video diffusion foundation model with near real-time generation and synchronized audio.',
                 gradient: 'from-cyan-500/30 via-sky-400/15 to-blue-300/5',
                 icon: 'videocam', mediaType: 'video',
-                media: 'https://github.com/user-attachments/assets/4414adc0-086c-43de-b367-9362eeb20228',
+                media: '/media/ltx2_card.mp4',
                 paper: 'https://arxiv.org/abs/2601.03233', hf: 'https://huggingface.co/Lightricks/LTX-2',
               },
               {
@@ -1274,7 +1274,7 @@ function PublicationsPage() {
                 desc: 'Open-source video generation with strong multilingual prompting and smooth temporal consistency.',
                 gradient: 'from-emerald-500/30 via-teal-400/15 to-green-300/5',
                 icon: 'movie', mediaType: 'video',
-                media: 'https://github.com/user-attachments/assets/4aca6063-60bf-4953-bfb7-e265053f49ef',
+                media: '/media/wan22.mp4',
                 paper: 'https://arxiv.org/abs/2503.20314', github: 'https://github.com/Wan-Video/Wan2.1',
               },
             ].map(m => (
@@ -1460,9 +1460,9 @@ function CrossFadeVideo({ videos, className = '' }) {
   );
 }
 const LTX_VIDEOS = [
-  'https://videos.ltx.io/LTX-2/LTX-2-model-page/capabilities/style-consistency/ModelP-06-StyleCon-02_opt.mp4',
-  'https://videos.ltx.io/LTX-2/LTX-2-model-page/capabilities/style-consistency/ModelP-06-StyleCon-04_opt.mp4',
-  'https://videos.ltx.io/LTX-2/LTX-2-model-page/capabilities/style-consistency/ModelP-06-StyleCon-03_opt.mp4',
+  '/media/ltx2_style01.mp4',
+  '/media/ltx2_style02.mp4',
+  '/media/ltx2_style03.mp4',
 ];
 
 function FloatingPagination({ page, totalPages, onPrev, onNext, onGoTo, t }) {
