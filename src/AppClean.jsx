@@ -240,7 +240,7 @@ function Header() {
         <div className="dock-sep" />
 
         {/* Lang + Theme controls */}
-        <div className="flex flex-1 items-center justify-end gap-1 pr-2">
+        <div className="flex flex-1 items-center justify-end gap-1 ml-3 pr-2">
           {/* Language cycle button */}
           <button
             type="button"
