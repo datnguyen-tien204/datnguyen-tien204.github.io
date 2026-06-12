@@ -205,7 +205,7 @@ function Header() {
     <>
       <nav className={`dock${collapsed ? ' collapsed' : ''}`} role="banner">
         {/* Logo */}
-        <NavLink to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+        <NavLink to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flex: '1' }}>
           <div className="dock-logo-text" style={{ marginLeft: 0 }}>
             <span className="dock-name">Tien-Dat Nguyen</span>
             <span className="dock-sub">AI Researcher</span>
@@ -240,7 +240,7 @@ function Header() {
         <div className="dock-sep" />
 
         {/* Lang + Theme controls */}
-        <div className="flex items-center gap-1 pr-2">
+        <div className="flex flex-1 items-center justify-end gap-1 pr-2">
           {/* Language cycle button */}
           <button
             type="button"
