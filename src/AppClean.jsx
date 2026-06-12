@@ -457,7 +457,7 @@ function HomePage() {
                 <div className="aspect-[4/5] max-h-[420px] overflow-hidden rounded-[1.5rem] border border-outline-variant/20 md:max-h-none">
                   <img
                     alt="Tien-Dat Nguyen"
-                    className="h-full w-full object-cover object-top scale-[1.25] origin-top"
+                    className="h-full w-full object-cover object-top scale-[1.1] origin-top"
                     src="/img_dat.jpg"
                   />
                 </div>
