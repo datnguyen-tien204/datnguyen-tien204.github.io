@@ -320,7 +320,7 @@ function Footer() {
           <div className="text-center md:text-left">
             <div className="mb-1 text-[15px] font-bold text-on-surface">Tien-Dat Nguyen</div>
             <p className="text-[13px] text-outline">
-              © 2026 · UTEHY Vision and Learning Lab
+              © 2026 · @datnguyen-tien204
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2.5">
