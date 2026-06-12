@@ -28,3 +28,4 @@ chapter_*.txt
 
 # Local scratch
 img_dat.jpg
+!public/img_dat.jpg
