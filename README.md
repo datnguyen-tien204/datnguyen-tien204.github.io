@@ -25,7 +25,8 @@ src/
     posts.js          # Markdown loader (flat + folder-based)
   posts/
     <post-name>/
-      index.md        # Post content (frontmatter + markdown)
+      index.en.md     # Published post (frontmatter + markdown)
+      index.md        # Vietnamese source, when available
       images/         # Post images (processed by Vite)
     <post-name>.md    # Legacy flat-file posts
 public/
@@ -38,7 +39,7 @@ Each post lives in its own folder:
 
 ```
 src/posts/my-post-name/
-  index.md
+  index.en.md
   images/
     cover.png
     fig1.png

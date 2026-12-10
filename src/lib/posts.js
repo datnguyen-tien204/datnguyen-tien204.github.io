@@ -5,7 +5,7 @@ function slugify(text) {
   return text
     .replace(/<[^>]*>/g, '')
     .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
+    .replace(/[^\p{L}\p{N}\s_-]/gu, '')
     .trim()
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-');
@@ -114,8 +114,8 @@ function parseFrontmatter(raw) {
 // Flat posts (existing)
 const flatModules = import.meta.glob('../posts/*.md', { query: '?raw', eager: true });
 
-// Folder-based posts (each post in its own folder with index.md)
-const folderModules = import.meta.glob('../posts/*/index.md', { query: '?raw', eager: true });
+// Publish the English editions. The Vietnamese sources stay alongside them.
+const folderModules = import.meta.glob('../posts/*/index.en.md', { query: '?raw', eager: true });
 
 // All images inside post folders — Vite resolves to hashed production URLs
 const postImages = import.meta.glob('../posts/**/*.{png,jpg,jpeg,gif,webp,svg}', { eager: true });
@@ -140,7 +140,7 @@ function buildPost(path, mod, isFolder) {
   let postDir = null;
   if (isFolder) {
     slug = path.split('/').slice(-2)[0];
-    postDir = path.replace('index.md', '');
+    postDir = path.slice(0, path.lastIndexOf('/') + 1);
   } else {
     slug = path.split('/').pop().replace('.md', '');
   }
@@ -154,8 +154,8 @@ function buildPost(path, mod, isFolder) {
     content = resolveImages(rawContent, postDir);
     if (coverImage && !coverImage.startsWith('http') && !coverImage.startsWith('/')) {
       const key = postDir + coverImage;
-      const mod = postImages[key];
-      if (mod) coverImage = mod.default || mod;
+      const img = postImages[key];
+      if (img) coverImage = img.default || img;
     }
   }
 
@@ -165,7 +165,7 @@ function buildPost(path, mod, isFolder) {
     date: meta.date || '',
     category: meta.category || 'Uncategorized',
     tags: Array.isArray(meta.tags) ? meta.tags : [],
-    readTime: meta.readTime || '5 min read',
+    readTime: meta.readTime || '',
     excerpt: meta.excerpt || '',
     coverImage,
     featured: meta.featured === 'true' || meta.featured === true,
@@ -181,13 +181,11 @@ const folderPosts = Object.entries(folderModules).map(([path, mod]) => buildPost
 // Merge: folder-based takes priority over flat if same slug
 const allPosts = [...folderPosts];
 for (const p of flatPosts) {
-  if (!allPosts.find(x => x.slug === p.slug)) allPosts.push(p);
+  if (!allPosts.find((x) => x.slug === p.slug)) allPosts.push(p);
 }
 
 export const posts = allPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
 
 export function getPostBySlug(slug) {
-  return posts.find(p => p.slug === slug) ?? null;
+  return posts.find((p) => p.slug === slug) ?? null;
 }
-
-export const categories = ['All', ...Array.from(new Set(posts.map(p => p.category)))];
