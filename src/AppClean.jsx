@@ -48,14 +48,17 @@ const SECTIONS = [
 
 /* ── Shared pieces ──────────────────────────────────────── */
 
-function Header() {
+function Header({ activeSection }) {
+  const publicationsActive = activeSection === 'publications';
+  const homeActive = activeSection && !publicationsActive;
+
   return (
     <header className="site-header">
       <div className="container header-inner">
         <Link to="/" className="brand">{profile.name}</Link>
         <nav className="site-nav">
-          <NavLink to="/" end>Home</NavLink>
-          <a href="/#publications">Publications</a>
+          <Link to="/" className={homeActive ? 'active' : undefined} aria-current={homeActive ? 'page' : undefined}>Home</Link>
+          <Link to="/#publications" className={publicationsActive ? 'active' : undefined} aria-current={publicationsActive ? 'location' : undefined}>Publications</Link>
           <NavLink to="/blog">Blog</NavLink>
           <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
         </nav>
@@ -144,8 +147,7 @@ function useActiveSection(ids) {
 
 const SECTION_IDS = SECTIONS.map(([id]) => id);
 
-function Sidebar() {
-  const active = useActiveSection(SECTION_IDS);
+function Sidebar({ activeSection }) {
   return (
     <aside className="sidebar">
       <div className="profile-card">
@@ -170,7 +172,7 @@ function Sidebar() {
       </div>
       <nav className="toc">
         {SECTIONS.map(([id, label]) => (
-          <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} aria-current={active === id ? 'true' : undefined}>{label}</a>
+          <a key={id} href={`#${id}`} className={activeSection === id ? 'active' : ''} aria-current={activeSection === id ? 'location' : undefined}>{label}</a>
         ))}
       </nav>
     </aside>
@@ -217,18 +219,20 @@ function Timeline({ items }) {
 }
 
 function HomePage() {
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
+  const activeSection = useActiveSection(SECTION_IDS);
+
   useEffect(() => {
     if (!hash) return;
     const el = document.getElementById(hash.slice(1));
     if (el) el.scrollIntoView();
-  }, [hash]);
+  }, [hash, key]);
 
   return (
     <>
-      <Header />
+      <Header activeSection={activeSection} />
       <main className="container home">
-        <Sidebar />
+        <Sidebar activeSection={activeSection} />
         <div className="content">
           <Section id="about" title="About">
             {bio.map((b, i) => <p key={i} className="bio" dangerouslySetInnerHTML={{ __html: b }} />)}
