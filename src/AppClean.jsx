@@ -69,6 +69,8 @@ function VisitorAnalytics() {
     if (!onHomepage || isExcluded()) return;
 
     let visitId;
+    let campaign = '';
+    let cvClicked = false;
     let visibleSince = null;
     let visibleMs = 0;
     let timer;
@@ -77,7 +79,7 @@ function VisitorAnalytics() {
       const activeMs = visibleSince === null ? 0 : performance.now() - visibleSince;
       void fetch(visitLogEndpoint, {
         method: 'POST',
-        body: JSON.stringify({ visitId, visibleMs: Math.round(visibleMs + activeMs) }),
+        body: JSON.stringify({ visitId, visibleMs: Math.round(visibleMs + activeMs), campaign, cvClicked }),
         credentials: 'omit',
         referrerPolicy: 'no-referrer',
         keepalive: true,
@@ -90,6 +92,9 @@ function VisitorAnalytics() {
       visibleSince = performance.now();
       if (!visitId) {
         visitId = window.crypto.randomUUID();
+        const campaignParam = new URLSearchParams(window.location.search).get('utm_campaign') || '';
+        campaign = /^[a-z0-9_-]{1,80}$/i.test(campaignParam) ? campaignParam : '';
+        cvClicked = false;
         visibleMs = 0;
         report();
       }
@@ -115,6 +120,16 @@ function VisitorAnalytics() {
       visitId = undefined;
     }
 
+    function trackCvClick(event) {
+      if (!visitId || cvClicked || event.button > 1) return;
+      if (!(event.target instanceof Element) || !event.target.closest('a[href="/cv.pdf"]')) return;
+
+      cvClicked = true;
+      report();
+    }
+
+    document.addEventListener('click', trackCvClick, true);
+    document.addEventListener('auxclick', trackCvClick, true);
     document.addEventListener('visibilitychange', visibilityChanged);
     window.addEventListener('pagehide', pageHidden);
     window.addEventListener('pageshow', resume);
@@ -122,6 +137,8 @@ function VisitorAnalytics() {
 
     return () => {
       pause();
+      document.removeEventListener('click', trackCvClick, true);
+      document.removeEventListener('auxclick', trackCvClick, true);
       document.removeEventListener('visibilitychange', visibilityChanged);
       window.removeEventListener('pagehide', pageHidden);
       window.removeEventListener('pageshow', resume);
@@ -129,7 +146,7 @@ function VisitorAnalytics() {
   }, [onHomepage]);
 
   return onHomepage ? (
-    <p className="container visit-notice">Homepage visits include time viewed and approximate IP location.</p>
+    <p className="container visit-notice">Homepage analytics record time viewed, approximate IP location, link campaigns, and CV clicks.</p>
   ) : null;
 }
 
