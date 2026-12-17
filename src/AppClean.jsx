@@ -46,6 +46,93 @@ const SECTIONS = [
   ['awards', 'Awards'],
 ];
 
+const visitLogEndpoint = import.meta.env.PROD && import.meta.env.VITE_VISIT_LOG_URL;
+const exclusionKey = 'portfolio-exclude-homepage-visits';
+const updateInterval = 15_000;
+
+function isExcluded() {
+  const setting = new URLSearchParams(window.location.search).get('skip_visit_log');
+  try {
+    if (setting === '1') window.localStorage.setItem(exclusionKey, '1');
+    if (setting === '0') window.localStorage.removeItem(exclusionKey);
+    return window.localStorage.getItem(exclusionKey) === '1';
+  } catch {
+    return setting === '1';
+  }
+}
+
+function VisitorAnalytics() {
+  const { pathname } = useLocation();
+  const onHomepage = Boolean(visitLogEndpoint) && pathname === '/';
+
+  useEffect(() => {
+    if (!onHomepage || isExcluded()) return;
+
+    let visitId;
+    let visibleSince = null;
+    let visibleMs = 0;
+    let timer;
+
+    function report() {
+      const activeMs = visibleSince === null ? 0 : performance.now() - visibleSince;
+      void fetch(visitLogEndpoint, {
+        method: 'POST',
+        body: JSON.stringify({ visitId, visibleMs: Math.round(visibleMs + activeMs) }),
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        keepalive: true,
+      }).catch(() => {});
+    }
+
+    function resume() {
+      if (document.visibilityState !== 'visible' || visibleSince !== null) return;
+
+      visibleSince = performance.now();
+      if (!visitId) {
+        visitId = window.crypto.randomUUID();
+        visibleMs = 0;
+        report();
+      }
+      timer = window.setInterval(report, updateInterval);
+    }
+
+    function pause() {
+      if (visibleSince === null) return;
+
+      visibleMs += performance.now() - visibleSince;
+      visibleSince = null;
+      window.clearInterval(timer);
+      report();
+    }
+
+    function visibilityChanged() {
+      if (document.visibilityState === 'visible') resume();
+      else pause();
+    }
+
+    function pageHidden() {
+      pause();
+      visitId = undefined;
+    }
+
+    document.addEventListener('visibilitychange', visibilityChanged);
+    window.addEventListener('pagehide', pageHidden);
+    window.addEventListener('pageshow', resume);
+    resume();
+
+    return () => {
+      pause();
+      document.removeEventListener('visibilitychange', visibilityChanged);
+      window.removeEventListener('pagehide', pageHidden);
+      window.removeEventListener('pageshow', resume);
+    };
+  }, [onHomepage]);
+
+  return onHomepage ? (
+    <p className="container visit-notice">Homepage visits include time viewed and approximate IP location.</p>
+  ) : null;
+}
+
 /* ── Shared pieces ──────────────────────────────────────── */
 
 function Header({ activeSection }) {
@@ -74,6 +161,7 @@ function Footer() {
         <span>© {new Date().getFullYear()} {profile.name}</span>
         <span>Last updated {LAST_UPDATED}</span>
       </div>
+      <VisitorAnalytics />
     </footer>
   );
 }
@@ -302,7 +390,6 @@ function HomePage() {
           </Section>
         </div>
       </main>
-      <Footer />
     </>
   );
 }
@@ -387,7 +474,6 @@ function BlogPage() {
           ))}
         </div>
       </main>
-      <Footer />
     </>
   );
 }
@@ -419,7 +505,6 @@ function PostPage() {
             <p><Link to="/blog">← Back to Blog</Link></p>
           </article>
         </main>
-        <Footer />
       </>
     );
   }
@@ -478,7 +563,6 @@ function PostPage() {
           </aside>
         )}
       </main>
-      <Footer />
     </>
   );
 }
@@ -513,6 +597,7 @@ export default function AppClean() {
         <Route path="/publications" element={<Navigate to="/#publications" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <Footer />
     </>
   );
 }

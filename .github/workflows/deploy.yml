@@ -31,6 +31,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_VISIT_LOG_URL: ${{ vars.VITE_VISIT_LOG_URL }}
 
       # GitHub Pages serves 404.html for unknown paths — this lets
       # React Router handle /about, /blogs/:slug, etc. on direct navigation.
